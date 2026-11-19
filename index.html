@@ -11,6 +11,7 @@
     <meta property="og:description" content="Galerie photo de Sam — astrophotographie, voyages et projets académiques (SVD, CORDIC, ondelettes, éphémérides).">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="shortcut icon" type="image/x-icon" href="img/favicon.jpeg">
     <!-- Lib Masonry pour un bellll affichage des photos -->
     <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
@@ -36,6 +37,7 @@
         <a href="TIPE/TIPEE2.html"><h2>Premières recherches sur le débruitage d'images par transformation en ondelettes</h2></a>
         <a href="TIPE/pdf.html"><h2>Présentation finale du débruitage par ondelettes</h2></a>
         <a href="EPHEMERIDES/ephemeride.html"><h2>Calcul des ephémérides par interpolation des polynomes de Tchebychev</h2></a>
+        <a href="FocusBracket/article.html"><h2>FocusBracket</h2></a>
     </div>
     <div class="bandcamp">
         <iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=4212567170/size=small/bgcol=333333/linkcol=e32c14/transparent=true/" seamless>
@@ -84,15 +86,13 @@ if (!Array.isArray(photos)) {
       btn.className = 'tag-btn';
       btn.textContent = tag;
       btn.onclick = function() {
-        if (activeTags.includes(tag)) {
-          activeTags = activeTags.filter(t => t !== tag);
-          btn.classList.remove('active');
-        } else {
-          activeTags.push(tag);
+        const wasActive = btn.classList.contains('active');
+        filters.querySelectorAll('.tag-btn.active').forEach(b => b.classList.remove('active'));
+        activeTags = wasActive ? [] : [tag];
+        if (!wasActive) {
           btn.classList.add('active');
         }
         displayPhotos();
-        
       };
       filters.appendChild(btn);
       
@@ -164,14 +164,84 @@ if (!Array.isArray(photos)) {
       }
     });
 
-    modalBg.addEventListener('click', function() {
+    // close helper shared by backdrop click, swipe and Escape
+    function closeModal() {
       modal.classList.remove('show');
       setTimeout(() => {
         modal.style.display = 'none';
         modalImg.src = '';
+        // reset any drag-state styling
+        modalImg.classList.remove('dragging');
+        modalImg.style.transform = '';
+        modal.style.background = '';
       }, 250);
-      
-  });
+    }
+
+    modalBg.addEventListener('click', function() {
+      if (suppressClick) {
+        suppressClick = false;
+        return;
+      }
+      closeModal();
+    });
+
+    // swipe down to dismiss, drag follows the pointer
+    let startY = 0;
+    let startX = 0;
+    let dragging = false;
+    let suppressClick = false;
+
+    modal.addEventListener('pointerdown', function(e) {
+      if (modal.style.display === 'none') return;
+      dragging = true;
+      startY = e.clientY;
+      startX = e.clientX;
+      suppressClick = false;
+      modal.setPointerCapture(e.pointerId);
+    });
+
+    modal.addEventListener('pointermove', function(e) {
+      if (!dragging) return;
+      const dy = e.clientY - startY;
+      const dx = e.clientX - startX;
+      // only react to a downward-dominant drag
+      if (dy <= 0 || Math.abs(dy) <= Math.abs(dx)) return;
+
+      modalImg.classList.add('dragging');
+      const scale = Math.max(0.88, 1 - dy / (modal.offsetHeight * 1.2));
+      modalImg.style.transform = 'translate(0, ' + dy + 'px) scale(' + scale + ')';
+      const alpha = Math.max(0, 0.85 * (1 - dy / (modal.offsetHeight * 1.2)));
+      modal.style.background = 'rgba(0,0,0,' + alpha + ')';
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      const dy = e.clientY - startY;
+      const threshold = Math.min(150, modal.offsetHeight * 0.2);
+      if (dy > threshold) {
+        suppressClick = true;
+        modalImg.classList.remove('dragging');
+        modalImg.style.transform = 'translate(0, 100%) scale(0.9)';
+        modal.style.background = 'rgba(0,0,0,0)';
+        closeModal();
+      } else {
+        // spring back
+        modalImg.classList.remove('dragging');
+        modalImg.style.transform = '';
+        modal.style.background = '';
+      }
+    }
+
+    modal.addEventListener('pointerup', endDrag);
+    modal.addEventListener('pointercancel', endDrag);
+
+    // Escape key closes as well
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.style.display !== 'none') {
+        closeModal();
+      }
+    });
 }
 </script>
 

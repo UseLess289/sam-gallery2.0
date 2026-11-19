@@ -3,6 +3,9 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Space Grotesk', sans-serif;
+}
+
+html, body {
     background: #000;
 }
 
@@ -75,6 +78,38 @@ a:hover {
     border-width: 4px;
 }
 
+.pdf-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.pdf-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.download-btn {
+    display: inline-block;
+    background: #111;
+    color: #fff !important;
+    border: 2px solid #9f0000;
+    border-radius: 999px;
+    padding: 10px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.download-btn:hover {
+    color: #fff !important;
+    background: #9f0000;
+    transform: scale(1.05);
+}
+
 .loader-container {
     position: fixed;
     top: 0;
@@ -125,7 +160,11 @@ a:hover {
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     cursor: pointer;
     transition: background 0.2s, color 0.2s, transform 0.15s;
-    outline: none;
+}
+
+.tag-btn:focus-visible {
+    outline: 2px solid #9f0000;
+    outline-offset: 2px;
 }
 
 .tag-btn.active,
@@ -143,6 +182,9 @@ a:hover {
     align-items: center;
     justify-content: center;
     z-index: 3000;
+    touch-action: none;
+    user-select: none;
+    transition: background 0.25s ease;
 }
 .modal-img {
     max-width: 90vw;
@@ -154,6 +196,10 @@ a:hover {
     opacity: 0 ;
     transform: scale(0.8);
     transition: opacity 0.25s cubic-bezier(.4,2,.6,1), transform 0.25s cubic-bezier(.4,2,.6,1);
+}
+
+.modal-img.dragging {
+    transition: none;
 }
 
 .modal.show .modal-img {
@@ -210,6 +256,42 @@ footer::before {
 }
 @keyframes spin {
     to { transform: rotate(360deg); }
+}
+
+/* Selection */
+::selection {
+    background: #9f0000;
+    color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2d2d2d;
+}
+
+/* Icone du footer */
+.links__icon {
+    display: inline-block;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.view-ig {
+    display: none;
 }
 
 /* Responsive */
