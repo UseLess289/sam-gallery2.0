@@ -3,8 +3,7 @@ A simple website showing my best pictures and other
 
 
 Quelques outils pratiques que j'ai développés : 
-- le script auto_json.py permet de générer en local un fichier json avec les chemins des photos triées par tags. On crée les tags selon les noms des sous-dossier. Cela permet de pouvoir ajouter des photos quasi automatiquement en évitant du backend
-- le script compresser.py compresse les images volumineuses pour qu'elles puissent toutes passer dans le déploiment
+- le script `photos.py` prépare les photos : on dépose les originaux dans `img/preview/<tag>/` (le nom du sous-dossier donne le tag), puis on lance `python3 photos.py` depuis la racine. Il génère les versions WebP (400, 800 et 2048 px) dans `img/web/` et met à jour `photos.js`, sans jamais modifier les originaux. Prérequis : Pillow (`pip install pillow`)
 
 ## Écrire un article (Markdown → HTML)
 

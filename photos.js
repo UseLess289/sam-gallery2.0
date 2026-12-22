@@ -1,458 +1,116 @@
 window.photos = [
-    {
-        "filename": "img/preview/1-19.jpg",
-        "tag": "misc"
-    },
-    {
-        "filename": "img/preview/1-26.jpg",
-        "tag": "misc"
-    },
-    {
-        "filename": "img/preview/1-41.jpg",
-        "tag": "misc"
-    },
-    {
-        "filename": "img/preview/1-5.jpg",
-        "tag": "misc"
-    },
-    {
-        "filename": "img/preview/1-99.jpg",
-        "tag": "misc"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/1-100.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/1-15.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/1-18.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/1-39.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/M27 01 Sam.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/M31 01.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/M51 01 sam.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/M57 01 Sam.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/NGC 01 6888 sam.jpeg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/NGC 7000 07 Sam.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/m45finale.jpg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Astrophotographie/r\u00e9sultat1M42.jpeg",
-        "tag": "Astrophotographie"
-    },
-    {
-        "filename": "img/preview/Berlin/1-32.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-35.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-37.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-38.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-40.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-49.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-50.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-52.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-56.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-57.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-58.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-59.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Berlin/1-60.jpg",
-        "tag": "Berlin"
-    },
-    {
-        "filename": "img/preview/Blois/1-16.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/1-20.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/1-24.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/1-28.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/1-3.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/1-4.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/1-43.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/IMG_0017_Original.jpeg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/MG_4801.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/MG_4810.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/MG_5106.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/MG_5857-5.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/MG_5999-10.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/MG_6188-26_Original.jpeg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/MG_6257-42.jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/sarah portrait (1 of 5).jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Blois/sarah portrait (8 of 16).jpg",
-        "tag": "Blois"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-1.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-47.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-53.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-54.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-55.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-91.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-92.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-93.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-94.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-95.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-96.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-97.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/1-98.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/IMG_9875.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/IMG_9915.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/IMG_9924.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/MG_8048.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/MG_8137.jpg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/MG_8621,CR2_edited.jpeg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Bordeaux/MG_8710,CR2_edited.jpeg",
-        "tag": "Bordeaux"
-    },
-    {
-        "filename": "img/preview/Chamonix/1-01.jpg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/1-44.jpg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/1-86.jpg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/1-87.jpg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/1-88.jpg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/1-89.jpg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/1-90.jpg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/MG_8148.jpg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/MG_8150.jpg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/img (14 sur 24).jpeg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Chamonix/img (16 sur 24).jpeg",
-        "tag": "Chamonix"
-    },
-    {
-        "filename": "img/preview/Hamburg/1-11.jpg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/1-12.jpg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/1-14.jpg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/1-36.jpg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/1-45.jpg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/1-46.jpg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/1-48.jpg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/1-51.jpg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/1-6.jpg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/MG_6870_Original.jpeg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Hamburg/MG_7215_Original.jpeg",
-        "tag": "Hamburg"
-    },
-    {
-        "filename": "img/preview/Paris/1-03.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/1-10.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/1-13.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/1-17.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/1-2.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/1-27.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/1-7.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/1-8.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/1-9.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/IMG_0008_Original.jpeg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/MG_6357-2_Original.jpeg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/MG_6395-8_Original.jpeg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/MG_6412-12_Original.jpeg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Paris/MG_6704.jpg",
-        "tag": "Paris"
-    },
-    {
-        "filename": "img/preview/Pologne/1-21.jpg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/1-22.jpg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/1-23.jpg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/1-25.jpg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/1-29.jpg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/1-30.jpg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/1-31.jpg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/1-33.jpg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/1-34.jpg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/FOMA-sam-1 (35 of 73)_Original.jpeg",
-        "tag": "Pologne"
-    },
-    {
-        "filename": "img/preview/Pologne/FOMA-sam-1 (61 of 73)_Original.jpeg",
-        "tag": "Pologne"
-    }
+  {"tag": "misc", "small": "img/web/400/misc/1-19.webp", "medium": "img/web/800/misc/1-19.webp", "full": "img/web/2048/misc/1-19.webp", "w": 2048, "h": 1339},
+  {"tag": "misc", "small": "img/web/400/misc/1-26.webp", "medium": "img/web/800/misc/1-26.webp", "full": "img/web/2048/misc/1-26.webp", "w": 2048, "h": 1365},
+  {"tag": "misc", "small": "img/web/400/misc/1-41.webp", "medium": "img/web/800/misc/1-41.webp", "full": "img/web/2048/misc/1-41.webp", "w": 2048, "h": 1359},
+  {"tag": "misc", "small": "img/web/400/misc/1-5.webp", "medium": "img/web/800/misc/1-5.webp", "full": "img/web/2048/misc/1-5.webp", "w": 2048, "h": 1350},
+  {"tag": "misc", "small": "img/web/400/misc/1-99.webp", "medium": "img/web/800/misc/1-99.webp", "full": "img/web/2048/misc/1-99.webp", "w": 1920, "h": 1280},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/1-100.webp", "medium": "img/web/800/astrophotographie/1-100.webp", "full": "img/web/2048/astrophotographie/1-100.webp", "w": 2048, "h": 1272},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/1-15.webp", "medium": "img/web/800/astrophotographie/1-15.webp", "full": "img/web/2048/astrophotographie/1-15.webp", "w": 1920, "h": 1303},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/1-18.webp", "medium": "img/web/800/astrophotographie/1-18.webp", "full": "img/web/2048/astrophotographie/1-18.webp", "w": 2048, "h": 1365},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/1-39.webp", "medium": "img/web/800/astrophotographie/1-39.webp", "full": "img/web/2048/astrophotographie/1-39.webp", "w": 1920, "h": 1268},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/m27-01-sam.webp", "medium": "img/web/800/astrophotographie/m27-01-sam.webp", "full": "img/web/2048/astrophotographie/m27-01-sam.webp", "w": 1920, "h": 1283},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/m31-01.webp", "medium": "img/web/800/astrophotographie/m31-01.webp", "full": "img/web/2048/astrophotographie/m31-01.webp", "w": 1920, "h": 1250},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/m51-01-sam.webp", "medium": "img/web/800/astrophotographie/m51-01-sam.webp", "full": "img/web/2048/astrophotographie/m51-01-sam.webp", "w": 1847, "h": 1398},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/m57-01-sam.webp", "medium": "img/web/800/astrophotographie/m57-01-sam.webp", "full": "img/web/2048/astrophotographie/m57-01-sam.webp", "w": 1920, "h": 1312},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/ngc-01-6888-sam.webp", "medium": "img/web/800/astrophotographie/ngc-01-6888-sam.webp", "full": "img/web/2048/astrophotographie/ngc-01-6888-sam.webp", "w": 1920, "h": 1356},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/ngc-7000-07-sam.webp", "medium": "img/web/800/astrophotographie/ngc-7000-07-sam.webp", "full": "img/web/2048/astrophotographie/ngc-7000-07-sam.webp", "w": 1920, "h": 1239},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/m45finale.webp", "medium": "img/web/800/astrophotographie/m45finale.webp", "full": "img/web/2048/astrophotographie/m45finale.webp", "w": 1920, "h": 1424},
+  {"tag": "Astrophotographie", "small": "img/web/400/astrophotographie/resultat1m42.webp", "medium": "img/web/800/astrophotographie/resultat1m42.webp", "full": "img/web/2048/astrophotographie/resultat1m42.webp", "w": 1920, "h": 1178},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-32.webp", "medium": "img/web/800/berlin/1-32.webp", "full": "img/web/2048/berlin/1-32.webp", "w": 2048, "h": 1352},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-35.webp", "medium": "img/web/800/berlin/1-35.webp", "full": "img/web/2048/berlin/1-35.webp", "w": 2048, "h": 1369},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-37.webp", "medium": "img/web/800/berlin/1-37.webp", "full": "img/web/2048/berlin/1-37.webp", "w": 1920, "h": 1280},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-38.webp", "medium": "img/web/800/berlin/1-38.webp", "full": "img/web/2048/berlin/1-38.webp", "w": 1920, "h": 1279},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-40.webp", "medium": "img/web/800/berlin/1-40.webp", "full": "img/web/2048/berlin/1-40.webp", "w": 2048, "h": 1365},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-49.webp", "medium": "img/web/800/berlin/1-49.webp", "full": "img/web/2048/berlin/1-49.webp", "w": 1920, "h": 1271},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-50.webp", "medium": "img/web/800/berlin/1-50.webp", "full": "img/web/2048/berlin/1-50.webp", "w": 1920, "h": 1278},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-52.webp", "medium": "img/web/800/berlin/1-52.webp", "full": "img/web/2048/berlin/1-52.webp", "w": 2048, "h": 1343},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-56.webp", "medium": "img/web/800/berlin/1-56.webp", "full": "img/web/2048/berlin/1-56.webp", "w": 2048, "h": 1314},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-57.webp", "medium": "img/web/800/berlin/1-57.webp", "full": "img/web/2048/berlin/1-57.webp", "w": 2048, "h": 1355},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-58.webp", "medium": "img/web/800/berlin/1-58.webp", "full": "img/web/2048/berlin/1-58.webp", "w": 2048, "h": 1320},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-59.webp", "medium": "img/web/800/berlin/1-59.webp", "full": "img/web/2048/berlin/1-59.webp", "w": 2048, "h": 1364},
+  {"tag": "Berlin", "small": "img/web/400/berlin/1-60.webp", "medium": "img/web/800/berlin/1-60.webp", "full": "img/web/2048/berlin/1-60.webp", "w": 2048, "h": 1322},
+  {"tag": "Blois", "small": "img/web/400/blois/1-16.webp", "medium": "img/web/800/blois/1-16.webp", "full": "img/web/2048/blois/1-16.webp", "w": 2048, "h": 1365},
+  {"tag": "Blois", "small": "img/web/400/blois/1-20.webp", "medium": "img/web/800/blois/1-20.webp", "full": "img/web/2048/blois/1-20.webp", "w": 2048, "h": 1365},
+  {"tag": "Blois", "small": "img/web/400/blois/1-24.webp", "medium": "img/web/800/blois/1-24.webp", "full": "img/web/2048/blois/1-24.webp", "w": 2048, "h": 1365},
+  {"tag": "Blois", "small": "img/web/400/blois/1-28.webp", "medium": "img/web/800/blois/1-28.webp", "full": "img/web/2048/blois/1-28.webp", "w": 2048, "h": 1365},
+  {"tag": "Blois", "small": "img/web/400/blois/1-3.webp", "medium": "img/web/800/blois/1-3.webp", "full": "img/web/2048/blois/1-3.webp", "w": 2048, "h": 1365},
+  {"tag": "Blois", "small": "img/web/400/blois/1-4.webp", "medium": "img/web/800/blois/1-4.webp", "full": "img/web/2048/blois/1-4.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/1-43.webp", "medium": "img/web/800/blois/1-43.webp", "full": "img/web/2048/blois/1-43.webp", "w": 2048, "h": 1365},
+  {"tag": "Blois", "small": "img/web/400/blois/img-0017-original.webp", "medium": "img/web/800/blois/img-0017-original.webp", "full": "img/web/2048/blois/img-0017-original.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/mg-4801.webp", "medium": "img/web/800/blois/mg-4801.webp", "full": "img/web/2048/blois/mg-4801.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/mg-4810.webp", "medium": "img/web/800/blois/mg-4810.webp", "full": "img/web/2048/blois/mg-4810.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/mg-5106.webp", "medium": "img/web/800/blois/mg-5106.webp", "full": "img/web/2048/blois/mg-5106.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/mg-5857-5.webp", "medium": "img/web/800/blois/mg-5857-5.webp", "full": "img/web/2048/blois/mg-5857-5.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/mg-5999-10.webp", "medium": "img/web/800/blois/mg-5999-10.webp", "full": "img/web/2048/blois/mg-5999-10.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/mg-6188-26-original.webp", "medium": "img/web/800/blois/mg-6188-26-original.webp", "full": "img/web/2048/blois/mg-6188-26-original.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/mg-6257-42.webp", "medium": "img/web/800/blois/mg-6257-42.webp", "full": "img/web/2048/blois/mg-6257-42.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/sarah-portrait-1-of-5.webp", "medium": "img/web/800/blois/sarah-portrait-1-of-5.webp", "full": "img/web/2048/blois/sarah-portrait-1-of-5.webp", "w": 1920, "h": 1280},
+  {"tag": "Blois", "small": "img/web/400/blois/sarah-portrait-8-of-16.webp", "medium": "img/web/800/blois/sarah-portrait-8-of-16.webp", "full": "img/web/2048/blois/sarah-portrait-8-of-16.webp", "w": 1920, "h": 1280},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-1.webp", "medium": "img/web/800/bordeaux/1-1.webp", "full": "img/web/2048/bordeaux/1-1.webp", "w": 1920, "h": 1309},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-47.webp", "medium": "img/web/800/bordeaux/1-47.webp", "full": "img/web/2048/bordeaux/1-47.webp", "w": 1920, "h": 1195},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-53.webp", "medium": "img/web/800/bordeaux/1-53.webp", "full": "img/web/2048/bordeaux/1-53.webp", "w": 1920, "h": 1269},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-54.webp", "medium": "img/web/800/bordeaux/1-54.webp", "full": "img/web/2048/bordeaux/1-54.webp", "w": 2048, "h": 1361},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-55.webp", "medium": "img/web/800/bordeaux/1-55.webp", "full": "img/web/2048/bordeaux/1-55.webp", "w": 2048, "h": 1327},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-91.webp", "medium": "img/web/800/bordeaux/1-91.webp", "full": "img/web/2048/bordeaux/1-91.webp", "w": 1431, "h": 2048},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-92.webp", "medium": "img/web/800/bordeaux/1-92.webp", "full": "img/web/2048/bordeaux/1-92.webp", "w": 1920, "h": 1230},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-93.webp", "medium": "img/web/800/bordeaux/1-93.webp", "full": "img/web/2048/bordeaux/1-93.webp", "w": 1920, "h": 1249},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-94.webp", "medium": "img/web/800/bordeaux/1-94.webp", "full": "img/web/2048/bordeaux/1-94.webp", "w": 1920, "h": 1280},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-95.webp", "medium": "img/web/800/bordeaux/1-95.webp", "full": "img/web/2048/bordeaux/1-95.webp", "w": 1920, "h": 1280},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-96.webp", "medium": "img/web/800/bordeaux/1-96.webp", "full": "img/web/2048/bordeaux/1-96.webp", "w": 1365, "h": 2048},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-97.webp", "medium": "img/web/800/bordeaux/1-97.webp", "full": "img/web/2048/bordeaux/1-97.webp", "w": 1920, "h": 1280},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/1-98.webp", "medium": "img/web/800/bordeaux/1-98.webp", "full": "img/web/2048/bordeaux/1-98.webp", "w": 1920, "h": 1280},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/img-9875.webp", "medium": "img/web/800/bordeaux/img-9875.webp", "full": "img/web/2048/bordeaux/img-9875.webp", "w": 2048, "h": 1365},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/img-9915.webp", "medium": "img/web/800/bordeaux/img-9915.webp", "full": "img/web/2048/bordeaux/img-9915.webp", "w": 2048, "h": 1365},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/img-9924.webp", "medium": "img/web/800/bordeaux/img-9924.webp", "full": "img/web/2048/bordeaux/img-9924.webp", "w": 1365, "h": 2048},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/mg-8048.webp", "medium": "img/web/800/bordeaux/mg-8048.webp", "full": "img/web/2048/bordeaux/mg-8048.webp", "w": 1472, "h": 940},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/mg-8137.webp", "medium": "img/web/800/bordeaux/mg-8137.webp", "full": "img/web/2048/bordeaux/mg-8137.webp", "w": 1920, "h": 1274},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/mg-8621-cr2-edited.webp", "medium": "img/web/800/bordeaux/mg-8621-cr2-edited.webp", "full": "img/web/2048/bordeaux/mg-8621-cr2-edited.webp", "w": 1920, "h": 1280},
+  {"tag": "Bordeaux", "small": "img/web/400/bordeaux/mg-8710-cr2-edited.webp", "medium": "img/web/800/bordeaux/mg-8710-cr2-edited.webp", "full": "img/web/2048/bordeaux/mg-8710-cr2-edited.webp", "w": 1365, "h": 2048},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/1-01.webp", "medium": "img/web/800/chamonix/1-01.webp", "full": "img/web/2048/chamonix/1-01.webp", "w": 1920, "h": 1280},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/1-44.webp", "medium": "img/web/800/chamonix/1-44.webp", "full": "img/web/2048/chamonix/1-44.webp", "w": 1920, "h": 1295},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/1-86.webp", "medium": "img/web/800/chamonix/1-86.webp", "full": "img/web/2048/chamonix/1-86.webp", "w": 1920, "h": 1240},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/1-87.webp", "medium": "img/web/800/chamonix/1-87.webp", "full": "img/web/2048/chamonix/1-87.webp", "w": 1383, "h": 2048},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/1-88.webp", "medium": "img/web/800/chamonix/1-88.webp", "full": "img/web/2048/chamonix/1-88.webp", "w": 1920, "h": 1292},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/1-89.webp", "medium": "img/web/800/chamonix/1-89.webp", "full": "img/web/2048/chamonix/1-89.webp", "w": 1920, "h": 1295},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/1-90.webp", "medium": "img/web/800/chamonix/1-90.webp", "full": "img/web/2048/chamonix/1-90.webp", "w": 1920, "h": 1247},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/mg-8148.webp", "medium": "img/web/800/chamonix/mg-8148.webp", "full": "img/web/2048/chamonix/mg-8148.webp", "w": 1920, "h": 1246},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/mg-8150.webp", "medium": "img/web/800/chamonix/mg-8150.webp", "full": "img/web/2048/chamonix/mg-8150.webp", "w": 1920, "h": 1225},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/img-14-sur-24.webp", "medium": "img/web/800/chamonix/img-14-sur-24.webp", "full": "img/web/2048/chamonix/img-14-sur-24.webp", "w": 1920, "h": 1280},
+  {"tag": "Chamonix", "small": "img/web/400/chamonix/img-16-sur-24.webp", "medium": "img/web/800/chamonix/img-16-sur-24.webp", "full": "img/web/2048/chamonix/img-16-sur-24.webp", "w": 1920, "h": 1280},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/1-11.webp", "medium": "img/web/800/hamburg/1-11.webp", "full": "img/web/2048/hamburg/1-11.webp", "w": 2048, "h": 1365},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/1-12.webp", "medium": "img/web/800/hamburg/1-12.webp", "full": "img/web/2048/hamburg/1-12.webp", "w": 2048, "h": 1365},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/1-14.webp", "medium": "img/web/800/hamburg/1-14.webp", "full": "img/web/2048/hamburg/1-14.webp", "w": 2048, "h": 1365},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/1-36.webp", "medium": "img/web/800/hamburg/1-36.webp", "full": "img/web/2048/hamburg/1-36.webp", "w": 1366, "h": 2048},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/1-45.webp", "medium": "img/web/800/hamburg/1-45.webp", "full": "img/web/2048/hamburg/1-45.webp", "w": 2048, "h": 1365},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/1-46.webp", "medium": "img/web/800/hamburg/1-46.webp", "full": "img/web/2048/hamburg/1-46.webp", "w": 2048, "h": 1365},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/1-48.webp", "medium": "img/web/800/hamburg/1-48.webp", "full": "img/web/2048/hamburg/1-48.webp", "w": 2048, "h": 1365},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/1-51.webp", "medium": "img/web/800/hamburg/1-51.webp", "full": "img/web/2048/hamburg/1-51.webp", "w": 2048, "h": 1315},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/1-6.webp", "medium": "img/web/800/hamburg/1-6.webp", "full": "img/web/2048/hamburg/1-6.webp", "w": 1920, "h": 1280},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/mg-6870-original.webp", "medium": "img/web/800/hamburg/mg-6870-original.webp", "full": "img/web/2048/hamburg/mg-6870-original.webp", "w": 1920, "h": 1280},
+  {"tag": "Hamburg", "small": "img/web/400/hamburg/mg-7215-original.webp", "medium": "img/web/800/hamburg/mg-7215-original.webp", "full": "img/web/2048/hamburg/mg-7215-original.webp", "w": 1920, "h": 1280},
+  {"tag": "Paris", "small": "img/web/400/paris/1-03.webp", "medium": "img/web/800/paris/1-03.webp", "full": "img/web/2048/paris/1-03.webp", "w": 2048, "h": 1365},
+  {"tag": "Paris", "small": "img/web/400/paris/1-10.webp", "medium": "img/web/800/paris/1-10.webp", "full": "img/web/2048/paris/1-10.webp", "w": 2048, "h": 1365},
+  {"tag": "Paris", "small": "img/web/400/paris/1-13.webp", "medium": "img/web/800/paris/1-13.webp", "full": "img/web/2048/paris/1-13.webp", "w": 2048, "h": 1365},
+  {"tag": "Paris", "small": "img/web/400/paris/1-17.webp", "medium": "img/web/800/paris/1-17.webp", "full": "img/web/2048/paris/1-17.webp", "w": 2048, "h": 1365},
+  {"tag": "Paris", "small": "img/web/400/paris/1-2.webp", "medium": "img/web/800/paris/1-2.webp", "full": "img/web/2048/paris/1-2.webp", "w": 2048, "h": 1289},
+  {"tag": "Paris", "small": "img/web/400/paris/1-27.webp", "medium": "img/web/800/paris/1-27.webp", "full": "img/web/2048/paris/1-27.webp", "w": 2048, "h": 1365},
+  {"tag": "Paris", "small": "img/web/400/paris/1-7.webp", "medium": "img/web/800/paris/1-7.webp", "full": "img/web/2048/paris/1-7.webp", "w": 2048, "h": 1365},
+  {"tag": "Paris", "small": "img/web/400/paris/1-8.webp", "medium": "img/web/800/paris/1-8.webp", "full": "img/web/2048/paris/1-8.webp", "w": 2048, "h": 1360},
+  {"tag": "Paris", "small": "img/web/400/paris/1-9.webp", "medium": "img/web/800/paris/1-9.webp", "full": "img/web/2048/paris/1-9.webp", "w": 2048, "h": 1365},
+  {"tag": "Paris", "small": "img/web/400/paris/img-0008-original.webp", "medium": "img/web/800/paris/img-0008-original.webp", "full": "img/web/2048/paris/img-0008-original.webp", "w": 1920, "h": 1279},
+  {"tag": "Paris", "small": "img/web/400/paris/mg-6357-2-original.webp", "medium": "img/web/800/paris/mg-6357-2-original.webp", "full": "img/web/2048/paris/mg-6357-2-original.webp", "w": 1920, "h": 1280},
+  {"tag": "Paris", "small": "img/web/400/paris/mg-6395-8-original.webp", "medium": "img/web/800/paris/mg-6395-8-original.webp", "full": "img/web/2048/paris/mg-6395-8-original.webp", "w": 1366, "h": 2048},
+  {"tag": "Paris", "small": "img/web/400/paris/mg-6412-12-original.webp", "medium": "img/web/800/paris/mg-6412-12-original.webp", "full": "img/web/2048/paris/mg-6412-12-original.webp", "w": 1920, "h": 1280},
+  {"tag": "Paris", "small": "img/web/400/paris/mg-6704.webp", "medium": "img/web/800/paris/mg-6704.webp", "full": "img/web/2048/paris/mg-6704.webp", "w": 1920, "h": 1280},
+  {"tag": "Pologne", "small": "img/web/400/pologne/1-21.webp", "medium": "img/web/800/pologne/1-21.webp", "full": "img/web/2048/pologne/1-21.webp", "w": 2048, "h": 1365},
+  {"tag": "Pologne", "small": "img/web/400/pologne/1-22.webp", "medium": "img/web/800/pologne/1-22.webp", "full": "img/web/2048/pologne/1-22.webp", "w": 2048, "h": 1365},
+  {"tag": "Pologne", "small": "img/web/400/pologne/1-23.webp", "medium": "img/web/800/pologne/1-23.webp", "full": "img/web/2048/pologne/1-23.webp", "w": 2048, "h": 1365},
+  {"tag": "Pologne", "small": "img/web/400/pologne/1-25.webp", "medium": "img/web/800/pologne/1-25.webp", "full": "img/web/2048/pologne/1-25.webp", "w": 2048, "h": 1349},
+  {"tag": "Pologne", "small": "img/web/400/pologne/1-29.webp", "medium": "img/web/800/pologne/1-29.webp", "full": "img/web/2048/pologne/1-29.webp", "w": 2048, "h": 1365},
+  {"tag": "Pologne", "small": "img/web/400/pologne/1-30.webp", "medium": "img/web/800/pologne/1-30.webp", "full": "img/web/2048/pologne/1-30.webp", "w": 2048, "h": 1376},
+  {"tag": "Pologne", "small": "img/web/400/pologne/1-31.webp", "medium": "img/web/800/pologne/1-31.webp", "full": "img/web/2048/pologne/1-31.webp", "w": 2048, "h": 1532},
+  {"tag": "Pologne", "small": "img/web/400/pologne/1-33.webp", "medium": "img/web/800/pologne/1-33.webp", "full": "img/web/2048/pologne/1-33.webp", "w": 2048, "h": 1362},
+  {"tag": "Pologne", "small": "img/web/400/pologne/1-34.webp", "medium": "img/web/800/pologne/1-34.webp", "full": "img/web/2048/pologne/1-34.webp", "w": 2048, "h": 1346},
+  {"tag": "Pologne", "small": "img/web/400/pologne/foma-sam-1-35-of-73-original.webp", "medium": "img/web/800/pologne/foma-sam-1-35-of-73-original.webp", "full": "img/web/2048/pologne/foma-sam-1-35-of-73-original.webp", "w": 1920, "h": 1290},
+  {"tag": "Pologne", "small": "img/web/400/pologne/foma-sam-1-61-of-73-original.webp", "medium": "img/web/800/pologne/foma-sam-1-61-of-73-original.webp", "full": "img/web/2048/pologne/foma-sam-1-61-of-73-original.webp", "w": 1920, "h": 1208}
 ];

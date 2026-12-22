@@ -9,26 +9,19 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="img/preview/1-19.jpg">
     <meta property="og:description" content="Galerie photo de Sam — astrophotographie, voyages et projets académiques (SVD, CORDIC, ondelettes, éphémérides).">
+    <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="vendor/photoswipe.css">
     <link rel="shortcut icon" type="image/x-icon" href="img/favicon.jpeg">
-    <!-- Lib Masonry pour un bellll affichage des photos -->
-    <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
-    <script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
-    <!-- PhotoSwipe (MIT) : visionneuse plein écran, swipe et zoom -->
-    <link rel="stylesheet" href="https://unpkg.com/photoswipe@5.4.4/dist/photoswipe.css">
-    <script src="https://unpkg.com/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js"></script>
-    <script src="photos.js"></script>
+    <!-- Masonry (MIT) : grille ; PhotoSwipe (MIT) : visionneuse plein écran, swipe et zoom -->
+    <script defer src="vendor/masonry.pkgd.min.js"></script>
+    <script defer src="vendor/photoswipe.umd.min.js"></script>
+    <script defer src="photos.js"></script>
+    <script defer src="gallery.js"></script>
 </head>
 
 
 <body>
-    <!-- Loader --> 
-    	<div class="loader-container" id="loader">
-		<div class="loader"></div>
-	</div>
-
     <div id="title">
         <a href="index.html"><h1>sam-gallery</h1></a>
     </div>
@@ -44,156 +37,25 @@
         <a href="GEMM-MPI/article.html"><h2>Produit de matrices distribué avec MPI</h2></a>
     </div>
     <div class="bandcamp">
-        <iframe style="border: 0; width: 100%; height: 42px;" src="https://bandcamp.com/EmbeddedPlayer/album=4212567170/size=small/bgcol=333333/linkcol=e32c14/transparent=true/" seamless>
+        <iframe style="border: 0; width: 100%; height: 42px;" title="Lecteur Bandcamp" data-src="https://bandcamp.com/EmbeddedPlayer/album=4212567170/size=small/bgcol=333333/linkcol=e32c14/transparent=true/" seamless>
             <a href="https://io-records.bandcamp.com/album/sphere-vol-3-2">Sphere Vol. 3 de ıo</a>
         </iframe>
     </div>
     
     <div id="tag-filters" class="tag-filters"></div>
-    <div id="gallery" class="gallery">
-        <div class="gallery-sizer"></div>
-    </div>
+    <div id="gallery" class="gallery"></div>
 
     <footer>
         <div class="links">
-            <a id="instagram" class="links__icon" href="https://www.instagram.com/sam_ul_mc">
+            <a id="instagram" class="links__icon" aria-label="Instagram" href="https://www.instagram.com/sam_ul_mc">
                 <span class="view-ig">insta</span>
-                <i class="fa fa-instagram fa-lg"></i>
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/>
+                </svg>
             </a>
             <p class="date">github : UseLess289 - 13/11/2022</p>
         </div>
     </footer>
-
-
-    <!-- charge then display images-->
-    <script>
-const photos = window.photos;
-if (!Array.isArray(photos)) {
-  console.error('photos.js invalide — relancez auto_json.py');
-  document.getElementById('loader').style.display = 'none';
-} else {
-    const tags = Array.from(new Set(photos.map(photo => photo.tag))).sort();
-    const tagOrder = ["Astrophotographie", "Bordeaux", "Paris", "Berlin", "Chamonix", "Hamburg", "Blois", "Pologne", "misc"];
-    const filters = document.getElementById('tag-filters');
-    const gallery = document.getElementById('gallery');
-    let activeTags = [];
-
-    // buttons
-    tags.forEach(tag => {
-      const btn = document.createElement('button');
-      btn.className = 'tag-btn';
-      btn.textContent = tag;
-      btn.onclick = function() {
-        const wasActive = btn.classList.contains('active');
-        filters.querySelectorAll('.tag-btn.active').forEach(b => b.classList.remove('active'));
-        activeTags = wasActive ? [] : [tag];
-        if (!wasActive) {
-          btn.classList.add('active');
-        }
-        displayPhotos();
-      };
-      filters.appendChild(btn);
-      
-    });
-
-
-    function displayPhotos() {
-      gallery.innerHTML = '';
-      const sizer = document.createElement('div');
-      sizer.className = 'gallery-sizer';
-      gallery.appendChild(sizer);
-
-      const filtered = activeTags.length === 0
-        ? photos
-        : photos.filter(photo => activeTags.includes(photo.tag));
-
-      // sort photos by tag order
-      filtered.sort((a, b) => {
-        const indexA = tagOrder.indexOf(a.tag);
-        const indexB = tagOrder.indexOf(b.tag);
-        if (indexA === -1 && indexB === -1) return 0;
-        if (indexA === -1) return 1;
-        if (indexB === -1) return -1;
-        return indexA - indexB;
-      });
-
-      filtered.forEach(photo => {
-        const img = document.createElement('img');
-        img.src = photo.filename;
-        img.alt = photo.tag;
-        img.className = 'gallery-img';
-        gallery.appendChild(img);
-      });
-
-      // reset masonry après affichage
-      imagesLoaded(gallery, function() {
-        new Masonry(gallery, {
-          itemSelector: '.gallery-img',
-          columnWidth: '.gallery-sizer',
-          percentPosition: true,
-          gutter: 16
-        });
-        // hide loader only once images are actually loaded
-        const loader = document.getElementById('loader');
-        if (loader) {
-          loader.style.opacity = '0';
-          setTimeout(() => {
-            loader.style.display = 'none';
-          }, 500);
-        }
-      });
-    }
-
-    displayPhotos();
-
-    // visionneuse plein écran (PhotoSwipe)
-    gallery.addEventListener('click', function(e) {
-      if (!e.target.classList.contains('gallery-img')) return;
-
-      // PhotoSwipe a besoin des dimensions : on ignore les images non chargées
-      const thumbs = Array.from(gallery.querySelectorAll('.gallery-img'))
-        .filter(img => img.naturalWidth > 0);
-      const index = thumbs.indexOf(e.target);
-      if (index === -1) return;
-
-      const pswp = new PhotoSwipe({
-        dataSource: thumbs.map(img => ({
-          src: img.src,
-          msrc: img.src,
-          width: img.naturalWidth,
-          height: img.naturalHeight,
-          alt: img.alt,
-          element: img
-        })),
-        index: index,
-        bgOpacity: 0.92,
-        // marge autour de la photo, pour garder une zone où cliquer pour sortir
-        paddingFn: viewport => {
-          const x = Math.round(viewport.x * 0.06);
-          const y = Math.round(viewport.y * 0.07);
-          return { top: y, bottom: y, left: x, right: x };
-        },
-        showHideAnimationType: 'zoom',
-        wheelToZoom: true,
-        // clic / tap hors de la photo : fermer
-        bgClickAction: 'close',
-        tapAction: function(point, event) {
-          if (event.target.classList.contains('pswp__img')) {
-            pswp.element.classList.toggle('pswp--ui-visible');
-          } else {
-            pswp.close();
-          }
-        },
-        closeTitle: 'Fermer (Échap)',
-        zoomTitle: 'Zoomer',
-        arrowPrevTitle: 'Photo précédente',
-        arrowNextTitle: 'Photo suivante',
-        errorMsg: "L'image n'a pas pu être chargée"
-      });
-      pswp.init();
-    });
-}
-</script>
 
 </body>
 </html>

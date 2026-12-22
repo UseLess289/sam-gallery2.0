@@ -1,3 +1,21 @@
+/* Police Space Grotesk, hébergée localement */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/space-grotesk-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/space-grotesk-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -110,19 +128,6 @@ a:hover {
     transform: scale(1.05);
 }
 
-.loader-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 2000;
-    transition: opacity 0.5s ease-out;
-}
 .bandcamp {
     text-align: center;
     margin: 20px auto;
@@ -130,17 +135,6 @@ a:hover {
     display: block;
     max-width: 600px; 
 }
-.loader {
-    width: 50px;
-    height: 50px;
-    border: 3px solid #333;
-    border-radius: 50%;
-    border-top-color: #9f0000;
-    animation: spin 1s ease-in-out infinite;
-}
-
-
-
 .tag-filters {
     display: flex;
     flex-wrap: wrap;
@@ -174,31 +168,65 @@ a:hover {
     transform: scale(1.07);
 }
 
-/* Visionneuse PhotoSwipe : au-dessus du loader */
+/* Visionneuse PhotoSwipe */
 .pswp {
     --pswp-root-z-index: 3000;
+}
+
+.pswp__button--rotate[hidden] {
+    display: none;
+}
+
+.pswp__button--rotate[aria-pressed="true"] .pswp__icn {
+    fill: #e32c14;
 }
 
 .gallery {
     max-width: 1200px;
     margin: 40px auto;
 }
+/* garde le pied de page hors écran tant que la grille n'est pas construite */
+.gallery:empty {
+    min-height: 100vh;
+}
 .gallery-sizer {
     width: 32%;
 }
-.gallery-img {
+.gallery-item {
+    display: block;
     width: 32%;
     margin-bottom: 16px;
-    display: inline-block;
-    vertical-align: top;
     border-radius: 8px;
+    overflow: hidden;
+    background: #161616;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    cursor: pointer;
-    transition: transform 0.2s;
 }
 
-.gallery-img:hover {
-    transform: scale(1.03);
+/* souris uniquement : au doigt, le survol resterait actif et ferait déborder la page */
+.gallery-item:hover {
+    transform: none;
+}
+@media (hover: hover) {
+    .gallery-item:hover {
+        transform: scale(1.03);
+    }
+}
+
+.gallery-item:focus-visible {
+    outline: 2px solid #9f0000;
+    outline-offset: 2px;
+}
+
+.gallery-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.gallery-item.loaded .gallery-img {
+    opacity: 1;
 }
 
 footer {
@@ -218,10 +246,6 @@ footer::before {
     background: #333;
     opacity: 0.5;
 }
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
 /* Selection */
 ::selection {
     background: #9f0000;
@@ -272,12 +296,12 @@ footer::before {
 }
 
 @media (max-width: 800px) {
-  .gallery-img, .gallery-sizer {
+  .gallery-item, .gallery-sizer {
     width: 48%;
   }
 }
 @media (max-width: 500px) {
-  .gallery-img, .gallery-sizer {
+  .gallery-item, .gallery-sizer {
     width: 98%;
   }
   .gallery {

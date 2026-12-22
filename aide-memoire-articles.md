@@ -22,7 +22,8 @@ qui génère le HTML stylé.
    ```
 
 3. Déposer les images de l'article dans le même dossier. Si elles sont
-   volumineuses (> 500 Ko), les passer d'abord dans `compresser.py`.
+   volumineuses (> 500 Ko), les convertir d'abord en WebP, par exemple :
+   `cwebp -q 82 -resize 1920 0 photo.jpg -o photo.webp`.
 4. Générer le HTML depuis le dossier de l'article :
 
    ```bash
@@ -167,7 +168,7 @@ les maths simples en HTML (typographie incohérente) et laisse le reste en
 TeX brut. Avec elle, toutes les maths sortent en TeX (`\(...\)` et
 `\[...\]`) et sont mises en forme par le MathJax 2.7.7 déjà intégré au
 template (même rendu que les articles Jupyter existants). Le template ne
-charge aucun MathJax supplémentaire.
+charge MathJax que si l'article contient des maths.
 
 Options utiles (facultatives) :
 
