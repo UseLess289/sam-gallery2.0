@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<!-- Template Pandoc sam-gallery — usage : voir aide-memoire-articles.md -->
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Produit de matrices distribué avec MPI</title>
+
+<style type="text/css">
+  @import url('../dark-theme.css');
+</style>
+
+<!-- Load mathjax -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
+<!-- MathJax configuration -->
+<script type="text/x-mathjax-config">
+    init_mathjax = function() {
+        if (window.MathJax) {
+        // MathJax loaded
+            MathJax.Hub.Config({
+                TeX: {
+                    equationNumbers: {
+                    autoNumber: "AMS",
+                    useLabelIds: true
+                    }
+                },
+                tex2jax: {
+                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+                    processEscapes: true,
+                    processEnvironments: true
+                },
+                displayAlign: 'center',
+                messageStyle: 'none',
+                CommonHTML: {
+                    linebreaks: {
+                    automatic: true
+                    }
+                }
+            });
+
+            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
+        }
+    }
+    init_mathjax();
+    </script>
+<!-- End of mathjax configuration -->
+
+<!-- Coloration syntaxique : classes Skylighting de Pandoc, palette de dark-theme.css -->
+<style type="text/css">
+  .sourceCode { color: #e0e0e0; }
+  .sourceCode .kw  { color: #569cd6; font-weight: bold; }
+  .sourceCode .dt  { color: #569cd6; }
+  .sourceCode .dv  { color: #b5cea8; }
+  .sourceCode .dn  { color: #b5cea8; }
+  .sourceCode .st  { color: #ce9178; }
+  .sourceCode .ss  { color: #ce9178; }
+  .sourceCode .sc  { color: #ce9178; }
+  .sourceCode .co  { color: #6a9955; font-style: italic; }
+  .sourceCode .pp  { color: #6a9955; font-style: italic; }
+  .sourceCode .ot  { color: #d4d4d4; }
+  .sourceCode .cf  { color: #569cd6; font-weight: bold; }
+  .sourceCode .op  { color: #d4d4d4; }
+  .sourceCode .fu  { color: #dcdcaa; }
+  .sourceCode .at  { color: #9cdcfe; }
+  .sourceCode .al  { color: #f14c4c; font-weight: bold; }
+  .sourceCode .er  { color: #f14c4c; }
+  code > span { line-height: 125%; }
+</style>
+</head>
+
+<body>
+<a class="back-nav" href="../index.html">← retour à la galerie</a>
+
+<h1 id="produit-de-matrices-distribué-avec-mpi">Produit de matrices
+distribué avec MPI</h1>
+<h2 id="introduction">Introduction</h2>
+<p>Ce TP d’algorithmique parallèle consiste à implémenter en C avec MPI
+un produit de matrices, aussi appelé GEMM (<em>General Matrix
+Multiplication</em>), puis à mesurer ses performances sur le cluster
+PlaFRIM de l’INRIA. La contrainte est que les matrices sont distribuées
+sur <span class="math inline">\(p\)</span> processus MPI, et aucun
+processus ne stocke une matrice complète.</p>
+<p>Le produit <span class="math inline">\(C = AB\)</span> de deux
+matrices carrées <span class="math inline">\(m \times m\)</span> s’écrit
+classiquement avec trois boucles imbriquées :</p>
+<p><span class="math display">\[C_{ij} \leftarrow C_{ij} + A_{ik} B_{kj}
+\quad \text{pour } i, j, k \in [\![1, m]\!]\]</span></p>
+<p>L’idée de l’algorithme est de placer la boucle sur <span
+class="math inline">\(k\)</span> en premier. Les <span
+class="math inline">\(m\)</span> itérations sur <span
+class="math inline">\(k\)</span> restent séquentielles, mais pour un
+<span class="math inline">\(k\)</span> donné, tous les <span
+class="math inline">\(C_{ij}\)</span> peuvent être incrémentés en même
+temps, chacun par le processus qui le possède.</p>
+<h2 id="le-programme">Le programme</h2>
+<h3 id="une-grille-de-processus">Une grille de processus</h3>
+<p>On travaille avec un nombre carré de processus, <span
+class="math inline">\(p = q^2\)</span>, rangés dans une grille <span
+class="math inline">\(q \times q\)</span>. Le processus de rang <span
+class="math inline">\(r\)</span> a pour coordonnées <span
+class="math inline">\((i, j) = (r / q,\ r \bmod q)\)</span> et possède
+le bloc <span class="math inline">\((i, j)\)</span> des trois matrices,
+de taille <span class="math inline">\(\frac{m}{q} \times
+\frac{m}{q}\)</span>. Le nombre carré de processus permet simplement
+d’associer un bloc à chaque processus.</p>
+<p>À l’étape <span class="math inline">\(k\)</span>, le calcul de <span
+class="math inline">\(C_{ij}\)</span> a besoin du bloc <span
+class="math inline">\(A_{ik}\)</span> (sur la même ligne de la grille)
+et du bloc <span class="math inline">\(B_{kj}\)</span> (sur la même
+colonne). Exemple avec une grille <span class="math inline">\(3 \times
+3\)</span> où chaque processus possède un seul élément :</p>
+<p><span class="math display">\[
+C = \underbrace{\begin{pmatrix}
+A_{00}B_{00} &amp; A_{00}B_{01} &amp; A_{00}B_{02}\\
+A_{10}B_{00} &amp; A_{10}B_{01} &amp; A_{10}B_{02}\\
+A_{20}B_{00} &amp; A_{20}B_{01} &amp; A_{20}B_{02}
+\end{pmatrix}}_{k=0}
++ \underbrace{\begin{pmatrix}
+A_{01}B_{10} &amp; \cdots \\
+\vdots &amp; \ddots
+\end{pmatrix}}_{k=1}
++ \underbrace{\begin{pmatrix}
+A_{02}B_{20} &amp; \cdots \\
+\vdots &amp; \ddots
+\end{pmatrix}}_{k=2}
+\]</span></p>
+<p>Tous les processus d’une ligne ont besoin du même <span
+class="math inline">\(A\)</span> et tous ceux d’une colonne du même
+<span class="math inline">\(B\)</span> : à chaque étape, on fait donc un
+broadcast sur chaque ligne (racine : le processus de la colonne <span
+class="math inline">\(k\)</span>) et un broadcast sur chaque colonne
+(racine : le processus de la ligne <span
+class="math inline">\(k\)</span>).</p>
+<h3 id="les-communicateurs-ligne-et-colonne">Les communicateurs ligne et
+colonne</h3>
+<p><code>MPI_Comm_split</code> regroupe les processus qui partagent une
+même couleur. En prenant la ligne (resp. la colonne) comme couleur, on
+obtient un communicateur par ligne et un par colonne. La clé choisie
+fait que le rang dans le communicateur ligne vaut <span
+class="math inline">\(j\)</span>, et dans le communicateur colonne <span
+class="math inline">\(i\)</span> :</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> q <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span>sqrt<span class="op">(</span>worldsize<span class="op">);</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> i <span class="op">=</span> rank <span class="op">/</span> q<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> j <span class="op">=</span> rank <span class="op">%</span> q<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>MPI_Comm comm_ligne<span class="op">,</span> comm_col<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>MPI_Comm_split<span class="op">(</span>MPI_COMM_WORLD<span class="op">,</span> i<span class="op">,</span> j<span class="op">,</span> <span class="op">&amp;</span>comm_ligne<span class="op">);</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>MPI_Comm_split<span class="op">(</span>MPI_COMM_WORLD<span class="op">,</span> j<span class="op">,</span> i<span class="op">,</span> <span class="op">&amp;</span>comm_col<span class="op">);</span></span></code></pre></div>
+<h3 id="la-boucle-principale">La boucle principale</h3>
+<p>Les blocs sont stockés dans des tableaux 1D pour être envoyés d’un
+seul <code>MPI_Bcast</code>. Comme le broadcast écrase le tampon de
+réception, chaque processus garde une copie de ses blocs d’origine
+(<code>a0</code>, <code>b0</code>), qu’il remet dans <code>a</code> ou
+<code>b</code> quand c’est à lui d’être la racine :</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>MPI_Barrier<span class="op">(</span>MPI_COMM_WORLD<span class="op">);</span>  <span class="co">// tous les processus partent ensemble</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> debut <span class="op">=</span> MPI_Wtime<span class="op">();</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> k <span class="op">&lt;</span> q<span class="op">;</span> k<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>r1 <span class="op">==</span> k<span class="op">)</span> memcpy<span class="op">(</span>a<span class="op">,</span> a0<span class="op">,</span> n_elt <span class="op">*</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">int</span><span class="op">));</span>  <span class="co">// racine sur la ligne</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>r2 <span class="op">==</span> k<span class="op">)</span> memcpy<span class="op">(</span>b<span class="op">,</span> b0<span class="op">,</span> n_elt <span class="op">*</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">int</span><span class="op">));</span>  <span class="co">// racine sur la colonne</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    MPI_Bcast<span class="op">(</span>b<span class="op">,</span> n_elt<span class="op">,</span> MPI_INT<span class="op">,</span> k<span class="op">,</span> comm_col<span class="op">);</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    MPI_Bcast<span class="op">(</span>a<span class="op">,</span> n_elt<span class="op">,</span> MPI_INT<span class="op">,</span> k<span class="op">,</span> comm_ligne<span class="op">);</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    matrix_mult_seq<span class="op">(</span>a<span class="op">,</span> b<span class="op">,</span> c<span class="op">,</span> block_size<span class="op">);</span>             <span class="co">// c += a * b sur les blocs</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> duree <span class="op">=</span> MPI_Wtime<span class="op">()</span> <span class="op">-</span> debut<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> duree_max<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>MPI_Reduce<span class="op">(&amp;</span>duree<span class="op">,</span> <span class="op">&amp;</span>duree_max<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> MPI_DOUBLE<span class="op">,</span> MPI_MAX<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> MPI_COMM_WORLD<span class="op">);</span></span></code></pre></div>
+<p>Le produit local <code>matrix_mult_seq</code> est le triple produit
+naïf sur des blocs de côté <span class="math inline">\(m/q\)</span>. On
+a deux points d’attention pour le chronométrage :</p>
+<ul>
+<li>les processus n’arrivent pas en même temps au début de la boucle,
+d’où le <code>MPI_Barrier</code> ;</li>
+<li>le produit n’est terminé que quand le dernier processus a fini, d’où
+le <code>MPI_Reduce</code> avec <code>MPI_MAX</code>.</li>
+</ul>
+<p>Le code complet : <a href="gemm_value.c">gemm_value.c</a> (un élément
+par processus) et <a href="gemm_block.c">gemm_block.c</a> (un bloc par
+processus). Compilé avec <code>-DPRINT_MATRIX</code>, le programme
+affiche les matrices pour qu’un script vérifie le résultat ; sinon il
+n’affiche qu’une ligne <code>p m temps</code>.</p>
+<h2 id="protocole-de-mesure">Protocole de mesure</h2>
+<p>Les programmes sont compilés en <code>-O0</code>. J’ai lancé
+plusieurs produits en même temps en évitant qu’ils partagent un nœud
+(<code>SALLOC_EXCLUSIVE=exclusive</code>). Chaque point a été mesuré 5
+fois. Les graphes montrent :</p>
+<ul>
+<li>la médiane des 5 mesures ;</li>
+<li>une barre d’erreur min–max, plus parlante qu’un écart type sur 5
+valeurs ;</li>
+<li>une courbe théorique en pointillés.</li>
+</ul>
+<p><code>run-mpi</code> n’attribue pas toujours les mêmes nœuds, et
+certains peuvent être plus lents ou mal fonctionner, ce qui ajoute du
+bruit.</p>
+<h2 id="influence-de-la-taille-des-matrices">Influence de la taille des
+matrices</h2>
+<p>On fixe <span class="math inline">\(p = 64\)</span>, donc une grille
+<span class="math inline">\(8 \times 8\)</span>, et on fait varier <span
+class="math inline">\(m\)</span> de 2048 à 8704 par pas de 512. Ces
+valeurs sont des multiples de 8, donc divisibles par <span
+class="math inline">\(\sqrt{p}\)</span>. Le coût du calcul est en <span
+class="math inline">\(m^3\)</span>, donc la théorie est <span
+class="math inline">\(T(m) = T(2048)
+\left(\frac{m}{2048}\right)^3\)</span>.</p>
+<figure>
+<img src="1_temps_taille.png"
+title="Temps selon la taille (64 processus)"
+alt="Temps selon la taille" />
+<figcaption aria-hidden="true">Temps selon la taille</figcaption>
+</figure>
+<p>Les mesures suivent bien la courbe en <span
+class="math inline">\(m^3\)</span>, mais un surcoût apparaît à partir de
+<span class="math inline">\(m = 6144\)</span>. Pour le voir plus
+clairement, on trace le coût d’une opération <code>c += a * b</code>. Il
+y en a <span class="math inline">\(m^3\)</span> au total, soit <span
+class="math inline">\(m^3/p\)</span> par processus, d’où :</p>
+<p><span class="math display">\[\text{coût par opération} = \frac{T
+\times p}{m^3}\]</span></p>
+<figure>
+<img src="5_cout_operation.png"
+title="Coût par opération (64 processus)" alt="Coût par opération" />
+<figcaption aria-hidden="true">Coût par opération</figcaption>
+</figure>
+<p>En théorie ce coût est constant. En pratique, il passe d’environ 8,5
+ns à plus de 10 ns pour les grandes matrices. Mon hypothèse, que je n’ai
+pas vérifiée par une mesure dédiée, est un effet de cache.
+<code>lscpu</code> indique 2,5 Mio de cache L3 par cœur. Avec 64
+processus, un bloc fait <span class="math inline">\(m/8\)</span> de côté
+en <code>int</code> de 4 octets : pour <span class="math inline">\(m =
+6144\)</span>, le bloc <code>b</code> occupe déjà environ 2,25 Mio. Or
+<code>matrix_mult_seq</code> parcourt <code>b[z*size + y]</code> colonne
+par colonne, ce qui sollicite beaucoup le cache. On remarque aussi que
+les tailles multiples de 1024 (4096, 5120, 6144, 8192) sont plus lentes
+que leurs voisines. Les grandes puissances de 2 dans la taille des blocs
+sont connues pour provoquer des conflits dans les caches
+associatifs.</p>
+<h2 id="influence-du-nombre-de-processus">Influence du nombre de
+processus</h2>
+<p>On fixe <span class="math inline">\(m = 2520\)</span> et on fait
+varier <span class="math inline">\(p\)</span> parmi les carrés de 1 à
+100. 2520 est le PPCM des entiers de 1 à 10, donc il est divisible par
+<span class="math inline">\(\sqrt{p}\)</span> pour tous ces <span
+class="math inline">\(p\)</span>. La théorie est <span
+class="math inline">\(T(p) = T(1)/p\)</span>.</p>
+<figure>
+<img src="2_temps_processus.png"
+title="Temps selon le nombre de processus (m = 2520)"
+alt="Temps selon le nombre de processus" />
+<figcaption aria-hidden="true">Temps selon le nombre de
+processus</figcaption>
+</figure>
+<p>Les mesures sont très proches de la théorie et peu dispersées : on
+passe de 127 s sur un processus à 1,1 s sur 100.</p>
+<figure>
+<img src="3_acceleration.png" title="Accélération (m = 2520)"
+alt="Accélération" />
+<figcaption aria-hidden="true">Accélération</figcaption>
+</figure>
+<p>L’accélération <span class="math inline">\(S(p) =
+\frac{T(1)}{T(p)}\)</span> atteint environ 116 avec 100 processus,
+au-dessus de la droite idéale <span class="math inline">\(S(p) =
+p\)</span>.</p>
+<figure>
+<img src="4_efficacite.png" title="Efficacité (m = 2520)"
+alt="Efficacité" />
+<figcaption aria-hidden="true">Efficacité</figcaption>
+</figure>
+<p>L’efficacité <span class="math inline">\(E(p) =
+\frac{T(1)}{p\,T(p)}\)</span> est proche de 100 % pour <span
+class="math inline">\(p = 4\)</span> et <span class="math inline">\(p =
+9\)</span>, puis dépasse 100 % à partir de <span class="math inline">\(p
+= 16\)</span>. Les mesures sont peu dispersées et toutes au-dessus de
+100 %, donc ce n’est pas du bruit. C’est plutôt la référence <span
+class="math inline">\(T(1)\)</span> qui est pénalisée : un seul
+processus manipule des blocs de <span class="math inline">\(2520 \times
+2520\)</span> qui ne tiennent pas dans le cache, alors qu’avec plus de
+processus les blocs sont plus petits. On retrouve le même effet de cache
+que précédemment, et c’est la courbe idéale qu’il faut remettre en cause
+plutôt que les mesures.</p>
+<h2 id="mesure-supplémentaire-taille-de-bloc-constante">Mesure
+supplémentaire : taille de bloc constante</h2>
+<p>Pour écarter cet effet de cache, j’ai fait grandir la matrice avec le
+nombre de processus de sorte que chaque bloc reste de <span
+class="math inline">\(420 \times 420\)</span>, soit <span
+class="math inline">\(m = 420\sqrt{p}\)</span>. Chaque processus réalise
+alors <span class="math inline">\(\sqrt{p}\)</span> produits de blocs de
+taille fixe : la théorie est <span class="math inline">\(T(p) =
+\sqrt{p}\ T(1)\)</span>.</p>
+<figure>
+<img src="6_bloc_constant.png"
+title="Temps à bloc constant (420 × 420 par processus)"
+alt="Temps à bloc constant" />
+<figcaption aria-hidden="true">Temps à bloc constant</figcaption>
+</figure>
+<p>Les mesures suivent la théorie de près, avec 5,09 s pour <span
+class="math inline">\(p = 100\)</span> contre environ 4,7 s attendues.
+Cet écart regroupe probablement les communications, les attentes dans
+<code>MPI_Bcast</code> et le partage de la mémoire d’un nœud entre
+processus.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>L’algorithme passe bien à l’échelle : le temps suit la loi en <span
+class="math inline">\(m^3/p\)</span>, avec une efficacité qui reste
+proche ou au-dessus de 100 % jusqu’à 100 processus. Les écarts à la
+théorie s’expliquent surtout par le cache, qui favorise les petits
+blocs, plutôt que par les communications. Pour aller plus loin, il
+faudrait améliorer le produit local : ordre des boucles
+<code>i-k-j</code> pour parcourir <code>b</code> ligne par ligne,
+découpage en sous-blocs adaptés au cache, ou appel à une bibliothèque
+BLAS.</p>
+</body>
+</html>
