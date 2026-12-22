@@ -16,6 +16,9 @@
     <!-- Lib Masonry pour un bellll affichage des photos -->
     <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
     <script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+    <!-- PhotoSwipe (MIT) : visionneuse plein écran, swipe et zoom -->
+    <link rel="stylesheet" href="https://unpkg.com/photoswipe@5.4.4/dist/photoswipe.css">
+    <script src="https://unpkg.com/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js"></script>
     <script src="photos.js"></script>
 </head>
 
@@ -61,12 +64,6 @@
         </div>
     </footer>
 
-
-    <!-- Modal for big image -->
-    <div id="modal" class="modal" style="display:none;">
-      <div class="modal-bg"></div>
-      <img id="modal-img" class="modal-img" src="" alt="">
-    </div>
 
     <!-- charge then display images-->
     <script>
@@ -149,99 +146,51 @@ if (!Array.isArray(photos)) {
 
     displayPhotos();
 
-    // modal fullscreen
-    const modal = document.getElementById('modal');
-    const modalImg = document.getElementById('modal-img');
-    const modalBg = document.querySelector('.modal-bg');
-
+    // visionneuse plein écran (PhotoSwipe)
     gallery.addEventListener('click', function(e) {
-      if (e.target.classList.contains('gallery-img')) {
-        modalImg.src = e.target.src;
-        modal.style.display = 'flex';
+      if (!e.target.classList.contains('gallery-img')) return;
 
-        //animation
-        void modal.offsetWidth;
-        modal.classList.add('show');
-      }
-    });
+      // PhotoSwipe a besoin des dimensions : on ignore les images non chargées
+      const thumbs = Array.from(gallery.querySelectorAll('.gallery-img'))
+        .filter(img => img.naturalWidth > 0);
+      const index = thumbs.indexOf(e.target);
+      if (index === -1) return;
 
-    // close helper shared by backdrop click, swipe and Escape
-    function closeModal() {
-      modal.classList.remove('show');
-      setTimeout(() => {
-        modal.style.display = 'none';
-        modalImg.src = '';
-        // reset any drag-state styling
-        modalImg.classList.remove('dragging');
-        modalImg.style.transform = '';
-        modal.style.background = '';
-      }, 250);
-    }
-
-    modalBg.addEventListener('click', function() {
-      if (suppressClick) {
-        suppressClick = false;
-        return;
-      }
-      closeModal();
-    });
-
-    // swipe down to dismiss, drag follows the pointer
-    let startY = 0;
-    let startX = 0;
-    let dragging = false;
-    let suppressClick = false;
-
-    modal.addEventListener('pointerdown', function(e) {
-      if (modal.style.display === 'none') return;
-      dragging = true;
-      startY = e.clientY;
-      startX = e.clientX;
-      suppressClick = false;
-      modal.setPointerCapture(e.pointerId);
-    });
-
-    modal.addEventListener('pointermove', function(e) {
-      if (!dragging) return;
-      const dy = e.clientY - startY;
-      const dx = e.clientX - startX;
-      // only react to a downward-dominant drag
-      if (dy <= 0 || Math.abs(dy) <= Math.abs(dx)) return;
-
-      modalImg.classList.add('dragging');
-      const scale = Math.max(0.88, 1 - dy / (modal.offsetHeight * 1.2));
-      modalImg.style.transform = 'translate(0, ' + dy + 'px) scale(' + scale + ')';
-      const alpha = Math.max(0, 0.85 * (1 - dy / (modal.offsetHeight * 1.2)));
-      modal.style.background = 'rgba(0,0,0,' + alpha + ')';
-    });
-
-    function endDrag(e) {
-      if (!dragging) return;
-      dragging = false;
-      const dy = e.clientY - startY;
-      const threshold = Math.min(150, modal.offsetHeight * 0.2);
-      if (dy > threshold) {
-        suppressClick = true;
-        modalImg.classList.remove('dragging');
-        modalImg.style.transform = 'translate(0, 100%) scale(0.9)';
-        modal.style.background = 'rgba(0,0,0,0)';
-        closeModal();
-      } else {
-        // spring back
-        modalImg.classList.remove('dragging');
-        modalImg.style.transform = '';
-        modal.style.background = '';
-      }
-    }
-
-    modal.addEventListener('pointerup', endDrag);
-    modal.addEventListener('pointercancel', endDrag);
-
-    // Escape key closes as well
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && modal.style.display !== 'none') {
-        closeModal();
-      }
+      const pswp = new PhotoSwipe({
+        dataSource: thumbs.map(img => ({
+          src: img.src,
+          msrc: img.src,
+          width: img.naturalWidth,
+          height: img.naturalHeight,
+          alt: img.alt,
+          element: img
+        })),
+        index: index,
+        bgOpacity: 0.92,
+        // marge autour de la photo, pour garder une zone où cliquer pour sortir
+        paddingFn: viewport => {
+          const x = Math.round(viewport.x * 0.06);
+          const y = Math.round(viewport.y * 0.07);
+          return { top: y, bottom: y, left: x, right: x };
+        },
+        showHideAnimationType: 'zoom',
+        wheelToZoom: true,
+        // clic / tap hors de la photo : fermer
+        bgClickAction: 'close',
+        tapAction: function(point, event) {
+          if (event.target.classList.contains('pswp__img')) {
+            pswp.element.classList.toggle('pswp--ui-visible');
+          } else {
+            pswp.close();
+          }
+        },
+        closeTitle: 'Fermer (Échap)',
+        zoomTitle: 'Zoomer',
+        arrowPrevTitle: 'Photo précédente',
+        arrowNextTitle: 'Photo suivante',
+        errorMsg: "L'image n'a pas pu être chargée"
+      });
+      pswp.init();
     });
 }
 </script>

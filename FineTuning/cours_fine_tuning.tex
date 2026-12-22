@@ -1,0 +1,549 @@
+% !TeX program = pdflatex
+% Cours : le fine-tuning d'un encodeur (camemBERT) déroulé mathématiquement
+% Compilation : pdflatex cours_fine_tuning.tex  (x2 pour les références)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=2.5cm}
+
+% --- Théorèmes / encadrés -------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{propriete}[definition]{Propriété}
+\theoremstyle{remark}
+\newtheorem{remarque}[definition]{Remarque}
+\newtheorem{exemple}[definition]{Exemple}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\bm{#1}}
+
+% En-tête / pied de page discrets
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Fine-tuning : déroulé mathématique}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries Dérouler une boucle de fine-tuning\\[2mm]
+\large Le cas d'un encodeur type camemBERT pour la classification de mails}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-2em}
+\begin{center}
+\emph{Ce document déroule, étape par étape, ce que fait mathématiquement une itération d'entraînement.}
+\end{center}
+
+\tableofcontents
+\newpage
+
+% ===========================================================================
+\section{Notations et objet du document}
+% ===========================================================================
+
+On considère un classifieur de mails : à partir d'un texte tokenisé, le modèle
+doit prédire une classe $c$ (par exemple \emph{facture}, \emph{spam},
+\emph{important}, \emph{newsletter}\dots). On note~:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbole & Signification\\
+\midrule
+$\mat W$ & ensemble des paramètres du réseau (poids et biais)\\
+$\mat W_t$ & paramètres à l'itération $t$ (le temps discret de l'entraînement)\\
+$x$ & un exemple d'entraînement (une séquence de tokens)\\
+$y$ & sa vraie classe, sous forme one-hot $\vect y\in\{0,1\}^K$\\
+$f_{\mat W}(x)=\hat{\vect p}$ & la fonction du réseau : logits $\to$ probabilités\\
+$l(\mat W,x)$ & la perte (ici la \emph{cross-entropie}) pour un exemple\\
+$L(\mat W)$ & la perte moyenne sur un lot (\emph{batch}) de $B$ exemples\\
+$\nabla_{\mat W} l$ & le gradient de la perte par rapport aux paramètres\\
+$\eta$ & le pas d'apprentissage (\emph{learning rate})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La boucle générale, déjà posée dans le document source, est~:
+
+\[
+\boxed{\;\mat W \;\xrightarrow{\text{forward}}\; \text{activations} \;\xrightarrow{\ }\; l
+\;\xrightarrow{\text{backward}}\; \nabla_{\mat W} l \;\xrightarrow{\text{màj}}\; \mat W^+\;}
+\]
+
+Notre but est d'ouvrir chaque flèche et de \emph{justifier} chacune des étapes.
+Le point de départ conceptuel est le suivant : \textbf{un réseau de neurones est
+une composition de fonctions}, et la règle de chaîne est l'outil qui permet de
+propager une erreur à travers cette composition.
+
+% ===========================================================================
+\section{Le forward pass : le modèle comme composition de fonctions}
+% ===========================================================================
+
+Pour camemBERT, le passage avant s'écrit comme une chaîne de transformations~:
+
+\[
+x \;\xrightarrow{\text{embedding}}\; \mat E
+\;\xrightarrow{\;L \text{ couches transformer}\;}\; \mat H
+\;\xrightarrow{\text{tête}}\; \vect z
+\;\xrightarrow{\softmax}\; \hat{\vect p}
+\]
+
+On note $f_{\mat W}(x)=\hat{\vect p}$ la fonction complète, paramétrée par
+$\mat W$. Décrivons chaque maillon.
+
+\subsection{L'embedding}
+La séquence $t_1,\dots,t_n$ de tokens (entiers issus du tokenizer) est
+convertie en une matrice de vecteurs~:
+\[
+\mat E = \bigl[\vect e_1,\dots,\vect e_n\bigr]^\top \in \R^{n\times d},
+\qquad \vect e_i = \mat E_{\text{tok}}[t_i] + \vect p_i,
+\]
+où $\mat E_{\text{tok}}\in\R^{V\times d}$ est la table d'embeddings
+($V$ = taille du vocabulaire) et $\vect p_i$ un encodage de position.
+Pour camemBERT, $d=768$. La table $\mat E_{\text{tok}}$ est elle-même un
+paramètre $\subset \mat W$.
+
+\subsection{La self-attention (par tête)}
+Une couche transformer combine \emph{self-attention} et \emph{MLP}. Pour une
+tête d'attention, à partir d'une entrée $\mat X\in\R^{n\times d}$~:
+\begin{align}
+\mat Q &= \mat X \mat W_Q, \quad \mat K = \mat X \mat W_K, \quad \mat V = \mat X \mat W_V
+&&\mat W_Q,\mat W_K,\mat W_V\in\R^{d\times d_k},
+\label{eq:qkv}\\
+\mat S &= \frac{\mat Q \mat K^\top}{\sqrt{d_k}},
+&&\mat S\in\R^{n\times n},
+\label{eq:scores}\\
+\mat P &= \softmax(\mat S),
+&&\text{softmax appliqué ligne par ligne},
+\label{eq:attnweights}\\
+\mat O &= \mat P \mat V,
+&&\mat O\in\R^{n\times d_k}.
+\label{eq:attnout}
+\end{align}
+La matrice $\mat P$ contient les \emph{poids d'attention} : $P_{ij}$ mesure à
+quel point le token $i$ « regarde » le token $j$. Le facteur $1/\sqrt{d_k}$
+évite que les produits scalaires ne deviennent trop grands. En multi-têtes, on
+répète \eqref{eq:qkv}--\eqref{eq:attnout} pour $h$ têtes, on concatène les
+sorties et on projette avec $\mat W_O\in\R^{hd_k\times d}$.
+
+\subsection{Le MLP et les connexions résiduelles}
+Chaque couche termine par un perceptron à deux couches avec non-linéarité
+(GELU, notée $\sigma$) et une connexion résiduelle~:
+\[
+\mat H \;\leftarrow\; \mat H + \mat W_2\, \sigma\!\bigl(\mat W_1 \mat H + \mat b_1\bigr) + \mat b_2,
+\]
+précédée et suivie de normalisations (LayerNorm). Le détail exact importe peu
+pour la structure du raisonnement : il s'agit toujours de compositions de
+fonctions dérivables.
+
+\subsection{La tête de classification et le softmax}
+On extrait un vecteur représentatif $\vect h$ (souvent l'état du token
+\verb|[CLS]|, ou un \emph{pooling} sur les états finaux $\mat H$), puis~:
+\begin{equation}
+\vect z = \mat W_{\text{head}}\,\vect h + \vect b_{\text{head}} \in \R^K,
+\qquad
+\hat p_c \;=\; \softmax(\vect z)_c \;=\; \frac{e^{z_c}}{\sum_{j=1}^{K} e^{z_j}},
+\label{eq:logits}
+\end{equation}
+où $K$ est le nombre de classes. $\vect z$ s'appelle les \emph{logits},
+$\hat{\vect p}$ est la distribution de probabilité prédite, et
+$\mat W_{\text{head}},\mat b_{\text{head}}$ sont des paramètres
+\emph{initialisés aléatoirement} lors du fine-tuning (contrairement au reste du
+réseau qui part de poids pré-entraînés).
+
+\begin{remarque}
+La softmax transforme un vecteur de réels en une distribution : $\hat p_c \ge 0$
+et $\sum_c \hat p_c = 1$. C'est ce qui permet d'interpréter la sortie comme une
+probabilité et de la comparer à la vraie classe.
+\end{remarque}
+
+% ===========================================================================
+\section{La perte : la cross-entropie}
+% ===========================================================================
+
+Pour un exemple de vraie classe $y$ (one-hot), la perte mesure l'écart entre
+$\hat{\vect p}$ et $\vect y$~:
+\begin{equation}
+l(\mat W,x) \;=\; -\sum_{c=1}^{K} y_c \log \hat p_c \;=\; -\log \hat p_{y},
+\label{eq:crossentropy}
+\end{equation}
+car seul $y_y=1$ contribue. Sur un \emph{batch} de $B$ exemples, on minimise la
+moyenne~:
+\begin{equation}
+L(\mat W) \;=\; \frac{1}{B}\sum_{x\in \text{batch}} l(\mat W,x).
+\label{eq:batchloss}
+\end{equation}
+
+\begin{propriete}[Interprétation]
+$l=-\log\hat p_y$ est minimale ($=0$) quand $\hat p_y=1$, c'est-à-dire quand le
+modèle est certain de la bonne classe, et tend vers $+\infty$ quand
+$\hat p_y\to 0$. Minimiser la cross-entropie revient à maximiser la
+vraisemblance de la bonne classe : c'est exactement l'estimateur du
+\emph{maximum de vraisemblance}.
+\end{propriete}
+
+% ===========================================================================
+\section{Le backward pass : la règle de chaîne}
+% ===========================================================================
+
+L'objectif est de calculer $\nabla_{\mat W} l$, c'est-à-dire la dérivée de la
+perte par rapport à \emph{chaque} paramètre, pour savoir dans quelle direction
+le modifier. Comme $l = \ell(f_{\mat W}(x), y)$ est une composition de
+fonctions, on applique la règle de chaîne en remontant le graphe.
+
+\subsection{Le principe : des Jacobiennes locales}
+Écrivons le forward comme une chaîne de modules
+$\vect a^{(0)} \to \vect a^{(1)} \to \cdots \to \vect a^{(M)}=l$, où
+$\vect a^{(k)} = h_k(\vect a^{(k-1)}; \mat W_k)$. La règle de chaîne donne~:
+\begin{equation}
+\frac{\partial l}{\partial \mat W_k}
+= \underbrace{\frac{\partial l}{\partial \vect a^{(M)}}}_{=1}\;
+  \frac{\partial \vect a^{(M)}}{\partial \vect a^{(M-1)}}\cdots
+  \frac{\partial \vect a^{(k)}}{\partial \mat W_k}.
+\label{eq:chain}
+\end{equation}
+En pratique on propage un vecteur \emph{amont} (le « gradient reçu »)
+$\vect g^{(k)} = \partial l/\partial \vect a^{(k)}$ de la fin vers le début.
+Chaque module n'a besoin que de sa dérivée locale, ce qui rend le calcul
+efficace et modulaire. C'est précisément ce que fait l'\emph{autograd} d'un
+framework comme PyTorch.
+
+\subsection{Identité clé : softmax + cross-entropie}
+C'est la dérivée la plus utile du problème. On calcule~:
+\begin{equation}
+\frac{\partial \hat p_c}{\partial z_j} = \hat p_c\,(\delta_{cj} - \hat p_j),
+\label{eq:softmaxjac}
+\end{equation}
+où $\delta_{cj}$ est le symbole de Kronecker. En effet, avec $\hat p_c =
+e^{z_c}/\sum_i e^{z_i}$, la dérivée du numérateur donne le terme diagonal et
+celle du dénominateur le terme croisé.
+
+En combinant \eqref{eq:crossentropy} et \eqref{eq:softmaxjac}~:
+\[
+\frac{\partial l}{\partial z_j}
+= -\sum_c y_c \,\frac{1}{\hat p_c}\,\hat p_c\,(\delta_{cj}-\hat p_j)
+= -\sum_c y_c\,(\delta_{cj}-\hat p_j)
+= -y_j + \hat p_j \underbrace{\textstyle\sum_c y_c}_{=1}
+= \hat p_j - y_j.
+\]
+\begin{proposition}[Gradient logits $\to$ perte]
+\label{prop:softmaxce}
+\[
+\boxed{\;\nabla_{\vect z}\, l \;=\; \hat{\vect p} - \vect y\;}
+\]
+Le gradient de la cross-entropie par rapport aux logits est simplement la
+différence entre la probabilité prédite et la vérité terrain. C'est cette
+formule d'une élégance remarquable qui rend la classification si propre.
+\end{proposition}
+
+\begin{exemple}
+Pour $K=3$ classes, si le modèle prédit $\hat{\vect p}=(0.7,0.2,0.1)$ alors que
+la vraie classe est la $1^{\text{re}}$ ($\vect y=(1,0,0)$), le gradient reçu par
+les logits est $\nabla_{\vect z}l=(-0.3,\,0.2,\,0.1)$. Le premier logit doit
+\emph{augmenter} (gradient négatif), les autres \emph{diminuer}.
+\end{exemple}
+
+\subsection{Dérivée locale d'une couche linéaire}
+Pour un module linéaire $\vect z = \mat W \vect x + \vect b$, connaissant le
+gradient amont $\vect g = \nabla_{\vect z} l$~:
+\begin{equation}
+\nabla_{\mat W} l = \vect g\, \vect x^\top,
+\qquad
+\nabla_{\vect b} l = \vect g,
+\qquad
+\nabla_{\vect x} l = \mat W^\top \vect g.
+\label{eq:linearback}
+\end{equation}
+Le gradient d'un poids $W_{ij}$ est $g_i\,x_j$ : le poids qui relie l'entrée
+$j$ à la sortie $i$ doit changer proportionnellement à l'erreur $g_i$ de la
+sortie et à l'activité $x_j$ de l'entrée.
+
+\begin{remarque}
+En remontant \eqref{eq:linearback} depuis la tête de classification, on obtient
+le gradient par rapport à $\mat W_{\text{head}}$ : avec
+$\vect g=\hat{\vect p}-\vect y$ (prop.\ \ref{prop:softmaxce}) et l'état
+$\vect h$, on a $\nabla_{\mat W_{\text{head}}}l = (\hat{\vect p}-\vect y)\,\vect h^\top$.
+\end{remarque}
+
+\subsection{Backward de la self-attention}
+On donne ici le passage arrière d'une tête d'attention (dérivation complète en
+annexe~\ref{app:attention}). Connaissant le gradient amont $\mat G=\nabla_{\mat O}l$
+par rapport à la sortie $\mat O$ de \eqref{eq:attnout}~:
+\begin{align}
+\dd\mat P &= \mat G\, \mat V^\top,
+&& \text{(remonte à travers } \mat O=\mat P\mat V \text{)}
+\label{eq:attb1}\\
+\dd\mat S &= \mat P \odot \Bigl(\dd\mat P - \vect r\, \vect 1^\top\Bigr),
+\quad \vect r = \bigl(\mat P \odot \dd\mat P\bigr)\,\vect 1,
+&& \text{(remonte la softmax ligne à ligne)}
+\label{eq:attb2}\\
+\dd\mat V &= \mat P^\top \mat G,
+&&\label{eq:attb3}\\
+\dd\mat Q &= \frac{1}{\sqrt{d_k}}\,\dd\mat S\,\mat K,
+\qquad
+\dd\mat K = \frac{1}{\sqrt{d_k}}\,\dd\mat S^\top \mat Q,
+&&\label{eq:attb4}
+\end{align}
+puis, comme $\mat Q=\mat X\mat W_Q$ (idem pour $K,V$)~:
+\begin{equation}
+\nabla_{\mat W_Q} l = \mat X^\top \dd\mat Q,\quad
+\nabla_{\mat W_K} l = \mat X^\top \dd\mat K,\quad
+\nabla_{\mat W_V} l = \mat X^\top \dd\mat V,
+\label{eq:attb5}
+\end{equation}
+et le gradient à transmettre à l'entrée~:
+\begin{equation}
+\dd\mat X = \dd\mat Q\, \mat W_Q^\top + \dd\mat K\, \mat W_K^\top + \dd\mat V\, \mat W_V^\top .
+\label{eq:attb6}
+\end{equation}
+On retrouve la même logique qu'en \eqref{eq:linearback} : chaque paramètre est
+mis à jour proportionnellement au gradient reçu en sortie et à l'activité en
+entrée.
+
+\begin{remarque}
+La forme de \eqref{eq:attb2} vient de la dérivée de la softmax \emph{ligne par
+ligne} : pour une ligne $\vect p=\softmax(\vect s)$ et un gradient amont
+$\dd\vect p$, on a $\dd\vect s = \vect p \odot \bigl(\dd\vect p - (\vect p^\top \dd\vect p)\vect 1\bigr)$.
+C'est la version « dense » de la Jacobienne \eqref{eq:softmaxjac}.
+\end{remarque}
+
+% ===========================================================================
+\section{La mise à jour des poids : descente de gradient}
+% ===========================================================================
+
+Une fois le gradient $\nabla_{\mat W}L$ calculé, on déplace les paramètres dans
+la direction opposée au gradient, car le gradient pointe vers la direction de
+plus forte \emph{croissance} de la perte.
+
+\subsection{Descente de gradient stochastique (SGD)}
+\begin{equation}
+\mat W_{t+1} \;=\; \mat W_t \;-\; \eta \,\frac{1}{B}\sum_{x\in \text{batch}} \nabla_{\mat W}\, l(\mat W_t, x).
+\label{eq:sgd}
+\end{equation}
+On moyenne les gradients sur le \emph{batch} : c'est un estimateur du vrai
+gradient $\nabla_{\mat W} L$. Si $B$ est grand, l'estimateur est stable mais
+coûteux ; si $B=1$ (SGD pur), il est très bruité mais peu coûteux. Le
+\emph{mini-batch} ($16 \le B \le 64$ typiquement) est un compromis.
+
+\subsection{Adam : descente avec moments adaptatifs}
+En pratique on utilise presque toujours Adam, qui garde deux moyennes mobiles du
+gradient~:
+\begin{align}
+\vect m_t &= \beta_1 \vect m_{t-1} + (1-\beta_1)\,\vect g_t,
+&&\text{(moyenne du gradient, « momentum »)}
+\label{eq:adam1}\\
+\vect v_t &= \beta_2 \vect v_{t-1} + (1-\beta_2)\,\vect g_t^{\odot 2},
+&&\text{(moyenne du carré, « échelle »)}
+\label{eq:adam2}\\
+\hat{\vect m}_t &= \frac{\vect m_t}{1-\beta_1^t},\qquad
+\hat{\vect v}_t = \frac{\vect v_t}{1-\beta_2^t},
+&&\text{(correction de biais)}
+\label{eq:adam3}\\
+\mat W_{t+1} &= \mat W_t - \eta\,\frac{\hat{\vect m}_t}{\sqrt{\hat{\vect v}_t}+\varepsilon},
+&&\label{eq:adam4}
+\end{align}
+avec $\vect g_t=\nabla_{\mat W}L(\mat W_t)$ et des constantes usuelles
+$\beta_1=0.9$, $\beta_2=0.999$, $\varepsilon=10^{-8}$. L'idée : chaque
+paramètre reçoit un pas \emph{adapté à son échelle} de gradient, ce qui accélère
+et stabilise la convergence sur des réseaux profonds.
+
+% ===========================================================================
+\section{La boucle complète, déroulée dans le temps}
+% ===========================================================================
+
+En enchaînant les sections précédentes, une itération s'écrit explicitement~:
+
+\begin{enumerate}
+\item \textbf{Forward.} Pour chaque $x$ du batch, calculer $\hat{\vect p}=f_{\mat W_t}(x)$
+via \eqref{eq:qkv}--\eqref{eq:logits}.
+\item \textbf{Perte.} Calculer $l=-\log\hat p_y$ \eqref{eq:crossentropy} puis
+$L=\frac1B\sum_x l$ \eqref{eq:batchloss}.
+\item \textbf{Backward.} Calculer $\nabla_{\mat W}L$ en remontant : softmax-CE
+\eqref{eq:softmaxjac}, couches linéaires \eqref{eq:linearback}, attention
+\eqref{eq:attb1}--\eqref{eq:attb6}.
+\item \textbf{Mise à jour.} $\mat W_{t+1}=\mat W_t-\eta\,\nabla_{\mat W}L$
+\eqref{eq:sgd} (ou Adam \eqref{eq:adam1}--\eqref{eq:adam4}).
+\end{enumerate}
+
+Vue comme une \emph{récurrence}, l'entraînement est un système dynamique
+discret~:
+\[
+\mat W_0 \;\longrightarrow\; \mat W_1 \;\longrightarrow\; \mat W_2
+\;\longrightarrow\; \cdots \;\longrightarrow\; \mat W_T,
+\qquad
+\mat W_{t+1} = \mat W_t - \eta\, \nabla_{\mat W} L(\mat W_t).
+\]
+Chaque étape descend d'un cran la perte le long de la direction locale de plus
+forte pente. L'entraînement est terminé quand on a parcouru un certain nombre
+d'\emph{époques} (une époque = un passage sur tout le jeu de données), ou quand
+la perte sur un jeu de \emph{validation} ne baisse plus.
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,minimum height=1.1cm,minimum width=2.4cm,
+              align=center,font=\small,fill=black!3},
+  arr/.style={-{Stealth},thick},
+]
+\node[box] (W)  {$\mat W$\\poids};
+\node[box,right=1.1cm of W]  (F) {Forward\\$f_{\mat W}(x)=\hat{\vect p}$};
+\node[box,right=0.7cm of F]  (L) {Perte\\$l=-\log\hat p_y$};
+\node[box,right=0.7cm of L]  (B) {Backward\\$\vect g=\nabla_{\mat W}l$};
+\node[box,below=1.2cm of B]  (U) {Màj\\$\mat W^+=\mat W-\eta\bar{\vect g}$};
+\draw[arr] (W) -- (F);
+\draw[arr] (F) -- (L);
+\draw[arr] (L) -- (B);
+\draw[arr] (B) -- (U);
+\draw[arr] (U) -| (W);
+\end{tikzpicture}
+\end{center}
+
+% ===========================================================================
+\section{Spécificités du fine-tuning}
+% ===========================================================================
+
+Le fine-tuning n'est pas un entraînement à partir de zéro : il exploite un
+modèle déjà entraîné sur une tâche générique.
+
+\subsection{L'initialisation pré-entraînée}
+camemBERT a été pré-entraîné sur une tâche de \emph{modèle de langue masqué}
+(Masked Language Modeling) : on cache aléatoirement des tokens et on demande au
+modèle de les prédire. Ce pré-entraînement a produit des paramètres $\mat W_0$
+qui encodent déjà la syntaxe et la sémantique du français. Le fine-tuning part
+donc de $\mat W_0$ au lieu de poids aléatoires.
+
+\subsection{La tête aléatoire}
+La tête de classification $\mat W_{\text{head}}$ n'existait pas pendant le
+pré-entraînement : elle est ajoutée et initialisée aléatoirement, puis apprise
+entièrement sur la tâche de tri de mails.
+
+\subsection{Un pas plus petit, un entraînement plus court}
+Parce que $\mat W_0$ est déjà bon, on utilise un learning rate $\eta$ plus
+faible (typiquement $10^{-5}$ au lieu de $10^{-3}$) et peu d'époques ($2$--$4$),
+pour ne pas « oublier » les connaissances du pré-entraînement (phénomène de
+\emph{catastrophic forgetting}). On ajoute souvent une phase de
+\emph{warmup}, où $\eta$ croît linéairement au début, et une décroissance
+linéaire vers $0$ en fin d'entraînement.
+
+\subsection{Geler ou non l'encodeur}
+Deux variantes~:
+\begin{itemize}
+\item \emph{Full fine-tuning} : on met à jour tous les paramètres, encodeur
+compris. Plus expressif, plus coûteux.
+\item \emph{Tête seule} : on gèle l'encodeur ($\nabla_{\mat W_{\text{enc}}}$ mis
+à zéro) et on n'apprend que la tête. Très rapide, mais moins précis.
+\end{itemize}
+Entre les deux, on peut ne dégeler que les dernières couches.
+
+\subsection{Sur CPU et petites machines}
+Chaque itération coûte deux passes (forward + backward) sur $B$ exemples. Pour
+camemBERT ($\sim$110M de paramètres), c'est faisable sur CPU pour quelques
+milliers de mails, mais le temps de traitement croît avec la longueur des
+séquences et le nombre d'exemples. C'est le compromis annoncé en introduction :
+un petit modèle, moins précis qu'un grand, mais exploitable localement.
+
+% ===========================================================================
+\section{Dimensions concrètes pour camemBERT}
+% ===========================================================================
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Grandeur & Valeur (camemBERT-base)\\
+\midrule
+Dimension cachée $d$ & $768$\\
+Couches transformer $L$ & $12$\\
+Têtes d'attention $h$ & $12$\\
+Dimension par tête $d_k$ & $64$\\
+Taille du vocabulaire $V$ & $\approx 32\,000$ tokens (SentencePiece)\\
+Paramètres & $\approx 110$ M\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{exemple}[Un gradient typique]
+Pour une séquence de $n=128$ tokens et $d=768$, la matrice $\mat H$ des états
+finaux a $128\times768$ coefficients. La tête $\mat W_{\text{head}}\in\R^{K\times768}$
+($K=4$ classes) reçoit un gradient
+$\nabla_{\mat W_{\text{head}}}l=(\hat{\vect p}-\vect y)\vect h^\top\in\R^{K\times768}$.
+C'est l'ordre de grandeur des objets manipulés à chaque itération.
+\end{exemple}
+
+% ===========================================================================
+\appendix
+\section{Dérivation complète du backward de l'attention}
+\label{app:attention}
+% ===========================================================================
+
+On reprend les équations \eqref{eq:qkv}--\eqref{eq:attnout} et on suppose connu
+$\mat G=\nabla_{\mat O}l$. On note $\odot$ le produit de Hadamard
+(terme à terme) et $\vect 1$ le vecteur de uns.
+
+\paragraph{Étape 1 : $\mat O=\mat P\mat V$.}
+Comme $O_{ij}=\sum_k P_{ik}V_{kj}$~:
+\[
+\frac{\partial l}{\partial P_{ik}} = \sum_j \frac{\partial l}{\partial O_{ij}} V_{kj}
+\;\Longrightarrow\; \dd\mat P = \mat G\,\mat V^\top,
+\qquad
+\frac{\partial l}{\partial V_{kj}} = \sum_i P_{ik}\frac{\partial l}{\partial O_{ij}}
+\;\Longrightarrow\; \dd\mat V = \mat P^\top \mat G.
+\]
+
+\paragraph{Étape 2 : $\mat P=\softmax(\mat S)$ ligne par ligne.}
+Pour une ligne, la Jacobienne de la softmax est
+$\frac{\partial p_i}{\partial s_j}=p_i(\delta_{ij}-p_j)$
+\eqref{eq:softmaxjac}. Pour un gradient amont $\dd\vect p$~:
+\[
+\dd s_i = \sum_j \frac{\partial p_j}{\partial s_i}\dd p_j
+= \sum_j p_j(\delta_{ji}-p_i)\dd p_j
+= p_i\dd p_i - p_i\sum_j p_j \dd p_j
+= p_i\bigl(\dd p_i - \vect p^\top \dd\vect p\bigr),
+\]
+d'où, en vectoriel et ligne par ligne, $\dd\mat S=\mat P\odot(\dd\mat P-\vect r\vect 1^\top)$
+avec $\vect r=(\mat P\odot\dd\mat P)\vect 1$, c'est-à-dire \eqref{eq:attb2}.
+
+\paragraph{Étape 3 : $\mat S=\mat Q\mat K^\top/\sqrt{d_k}$.}
+Par symétrie de la dérivation d'un produit de matrices~:
+\[
+\dd\mat Q=\frac{1}{\sqrt{d_k}}\,\dd\mat S\,\mat K,
+\qquad
+\dd\mat K=\frac{1}{\sqrt{d_k}}\,\dd\mat S^\top\mat Q.
+\]
+
+\paragraph{Étape 4 : remontée vers $\mat X$ et les poids.}
+De $\mat Q=\mat X\mat W_Q$ on tire (cf.\ \eqref{eq:linearback})
+$\dd\mat X\leftarrow\dd\mat Q\,\mat W_Q^\top$ et
+$\nabla_{\mat W_Q}l=\mat X^\top\dd\mat Q$, puis de même pour $K$ et $V$, ce qui
+donne \eqref{eq:attb5}--\eqref{eq:attb6}. Pour $h$ têtes, on somme les
+contributions $\dd\mat X$ de chaque tête puis on applique la projection de
+sortie $\mat W_O$ avec la même règle.
+
+\vspace{1em}
+\begin{center}
+\emph{Fin du document.}
+\end{center}
+
+\end{document}

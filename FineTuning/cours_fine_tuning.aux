@@ -1,0 +1,74 @@
+\relax 
+\providecommand\babel@aux[2]{}
+\@nameuse{bbl@beforestart}
+\catcode `:\active 
+\catcode `;\active 
+\catcode `!\active 
+\catcode `?\active 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\babel@aux{french}{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Notations et objet du document}{2}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Le forward pass : le modèle comme composition de fonctions}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}L'embedding}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}La self-attention (par tête)}{2}{subsection.2.2}\protected@file@percent }
+\newlabel{eq:qkv}{{1}{2}{La self-attention (par tête)}{equation.2.1}{}}
+\newlabel{eq:scores}{{2}{2}{La self-attention (par tête)}{equation.2.2}{}}
+\newlabel{eq:attnweights}{{3}{2}{La self-attention (par tête)}{equation.2.3}{}}
+\newlabel{eq:attnout}{{4}{2}{La self-attention (par tête)}{equation.2.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Le MLP et les connexions résiduelles}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}La tête de classification et le softmax}{3}{subsection.2.4}\protected@file@percent }
+\newlabel{eq:logits}{{5}{3}{La tête de classification et le softmax}{equation.2.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}La perte : la cross-entropie}{3}{section.3}\protected@file@percent }
+\newlabel{eq:crossentropy}{{6}{3}{La perte : la cross-entropie}{equation.3.6}{}}
+\newlabel{eq:batchloss}{{7}{3}{La perte : la cross-entropie}{equation.3.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Le backward pass : la règle de chaîne}{3}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Le principe : des Jacobiennes locales}{4}{subsection.4.1}\protected@file@percent }
+\newlabel{eq:chain}{{8}{4}{Le principe : des Jacobiennes locales}{equation.4.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Identité clé : softmax + cross-entropie}{4}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:softmaxjac}{{9}{4}{Identité clé : softmax + cross-entropie}{equation.4.9}{}}
+\newlabel{prop:softmaxce}{{4.1}{4}{Gradient logits $\to $ perte}{definition.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Dérivée locale d'une couche linéaire}{4}{subsection.4.3}\protected@file@percent }
+\newlabel{eq:linearback}{{10}{4}{Dérivée locale d'une couche linéaire}{equation.4.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Backward de la self-attention}{5}{subsection.4.4}\protected@file@percent }
+\newlabel{eq:attb1}{{11}{5}{Backward de la self-attention}{equation.4.11}{}}
+\newlabel{eq:attb2}{{12}{5}{Backward de la self-attention}{equation.4.12}{}}
+\newlabel{eq:attb3}{{13}{5}{Backward de la self-attention}{equation.4.13}{}}
+\newlabel{eq:attb4}{{14}{5}{Backward de la self-attention}{equation.4.14}{}}
+\newlabel{eq:attb5}{{15}{5}{Backward de la self-attention}{equation.4.15}{}}
+\newlabel{eq:attb6}{{16}{5}{Backward de la self-attention}{equation.4.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}La mise à jour des poids : descente de gradient}{5}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Descente de gradient stochastique (SGD)}{5}{subsection.5.1}\protected@file@percent }
+\newlabel{eq:sgd}{{17}{5}{Descente de gradient stochastique (SGD)}{equation.5.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Adam : descente avec moments adaptatifs}{5}{subsection.5.2}\protected@file@percent }
+\newlabel{eq:adam1}{{18}{5}{Adam : descente avec moments adaptatifs}{equation.5.18}{}}
+\newlabel{eq:adam2}{{19}{5}{Adam : descente avec moments adaptatifs}{equation.5.19}{}}
+\newlabel{eq:adam3}{{20}{5}{Adam : descente avec moments adaptatifs}{equation.5.20}{}}
+\newlabel{eq:adam4}{{21}{5}{Adam : descente avec moments adaptatifs}{equation.5.21}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}La boucle complète, déroulée dans le temps}{6}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Spécificités du fine-tuning}{6}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}L'initialisation pré-entraînée}{6}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}La tête aléatoire}{6}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Un pas plus petit, un entraînement plus court}{6}{subsection.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Geler ou non l'encodeur}{7}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Sur CPU et petites machines}{7}{subsection.7.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Dimensions concrètes pour camemBERT}{7}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}Dérivation complète du backward de l'attention}{7}{appendix.A}\protected@file@percent }
+\newlabel{app:attention}{{A}{7}{Dérivation complète du backward de l'attention}{appendix.A}{}}
+\@writefile{toc}{\contentsline {paragraph}{Étape 1 : $\bm  {O}=\bm  {P}\bm  {V}$.}{7}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Étape 2 : $\bm  {P}=\operatorname  {softmax}(\bm  {S})$ ligne par ligne.}{7}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Étape 3 : $\bm  {S}=\bm  {Q}\bm  {K}^\top /\sqrt  {d_k}$.}{8}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Étape 4 : remontée vers $\bm  {X}$ et les poids.}{8}{section*.5}\protected@file@percent }
+\gdef \@abspage@last{8}
