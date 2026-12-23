@@ -56,6 +56,30 @@ html, body {
     padding: 20px;
 }
 
+/* Colonne de lecture : texte limité à environ 75 caractères, code et figures plus larges */
+body {
+    max-width: 56rem;
+    margin: 0 auto !important;
+}
+p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6 {
+    max-width: 42rem;
+}
+p:has(img) {
+    max-width: none;
+}
+
+/* Cellules d'initialisation masquées */
+[hidden] {
+    display: none !important;
+}
+
+/* Schémas à traits noirs sur fond transparent */
+img.on-white {
+    background: #fff;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
 /* Force all text elements */
 p, div, span, li, td, th {
     color: #e0e0e0 !important;

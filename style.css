@@ -32,13 +32,13 @@ body {
 }
 
 /* Pour le grossisement au survol des liens */
-#title h1, #subtitle h2 {
+#title h1, .island__list h2 {
     transition: transform 0.2s;
 }
 
 #title a:hover h1,
-#subtitle a:hover h2 {
-    transform: scale(1.1);
+.island__list a:hover h2 {
+    transform: scale(1.05);
 }
 h1, h2 {
     font-weight: 400;
@@ -102,6 +102,16 @@ a:hover {
     padding: 40px 20px;
 }
 
+/* laisse la place au lien de retour */
+.pdf-page {
+    padding-top: 40px;
+}
+
+/* sur ordinateur, le PDF est déjà affiché dans la page */
+.pdf-open {
+    display: none;
+}
+
 .pdf-links {
     display: flex;
     flex-direction: column;
@@ -126,6 +136,68 @@ a:hover {
     color: #fff !important;
     background: #9f0000;
     transform: scale(1.05);
+}
+
+/* Île « Projets » : bouton qui s'agrandit en menu (menu.js) */
+.island {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+    max-width: 94%;
+    margin: 16px auto;
+    overflow: hidden;
+    background: #1a1a1a;
+    border-radius: 24px;
+}
+.island__toggle {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 12px;
+    height: 48px;
+    padding: 0 28px;
+    background: none;
+    border: none;
+    border-radius: 24px;
+    color: #9f0000;
+    font-size: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.island__toggle:focus-visible {
+    outline: 2px solid #9f0000;
+    outline-offset: -4px;
+}
+.island__arrow {
+    border: 7px solid transparent;
+    border-top: 9px solid #000;
+    border-bottom: 0;
+    transition: transform 0.25s;
+}
+.island__toggle[aria-expanded="true"] .island__arrow {
+    transform: rotate(180deg);
+}
+.island__list {
+    flex-shrink: 0;
+    padding: 0 28px 14px;
+}
+.island__list h2 {
+    color: #9f0000;
+}
+.js .island:not(.is-open) .island__list {
+    display: none;
+}
+@media (max-width: 600px) {
+    .island__list {
+        padding: 0 16px 12px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .island__arrow {
+        transition: none;
+    }
 }
 
 .bandcamp {
@@ -171,6 +243,36 @@ a:hover {
 /* Visionneuse PhotoSwipe */
 .pswp {
     --pswp-root-z-index: 3000;
+}
+
+/* Réglages de prise de vue, sous la photo */
+.pswp__exif {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: env(safe-area-inset-bottom, 0px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 4px 16px;
+    color: #ddd;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 0 4px #000, 0 0 4px #000;
+    pointer-events: none !important;
+}
+/* reste lisible quand un tap masque les boutons */
+.pswp .pswp__exif:not(.is-closing) {
+    opacity: 1;
+}
+@media (max-width: 600px) {
+    .pswp__exif {
+        min-height: 52px;
+        font-size: 0.8rem;
+    }
 }
 
 .pswp__button--rotate[hidden] {
@@ -321,9 +423,12 @@ footer::before {
         margin-bottom: 15px;
     }
     
-    .pdf-container iframe {
-        height: 400px;
-        width: 95%; 
+    /* les cadres PDF se lisent mal sur téléphone : ouverture directe */
+    .pdf-container {
+        display: none;
+    }
+    .pdf-open {
+        display: inline-block;
     }
 }
 
@@ -335,10 +440,5 @@ footer::before {
     
     .pdf-section h1 {
         font-size: 1.3rem;
-    }
-    
-    .pdf-container iframe {
-        height: 300px;
-        width: 98%;
     }
 }

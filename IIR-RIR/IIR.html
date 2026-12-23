@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>IIR</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
-  @import url('../dark-theme.css');
+  @import url('../dark-theme.css?v=c680adfa');
 </style>
 
 
@@ -540,7 +540,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Dans un premier temps, nous allons nous intéresser à la théorie mathématique des filtres FIR. Ensuite, on s'intéressera aux mathémaiques des filtres IIR.</p>
+<p>Dans un premier temps, nous allons nous intéresser à la théorie mathématique des filtres FIR. Ensuite, on s'intéressera aux mathématiques des filtres IIR.</p>
 </div>
 </div>
 </div>
@@ -562,7 +562,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>La filtrage audio est une part assez importante de l'informatique moderne. Ce qui m'a personnellement mené à leur découverte est que je travaille actuellement sur un programme qui a besoin d'implémenter un égaliseur <em>real_time</em>. Et dans la pratique, un égaliseur se construit par une cascade de filtes <em>peak</em>. L'implémentation se fait en utilisant des filtres IIR que nous étudierons aussi.</p>
+<p>Le filtrage audio est une part assez importante de l'informatique moderne. Ce qui m'a personnellement mené à leur découverte est que je travaille actuellement sur un programme qui a besoin d'implémenter un égaliseur <em>real-time</em>. Et dans la pratique, un égaliseur se construit par une cascade de filtres <em>peak</em>. L'implémentation se fait en utilisant des filtres IIR que nous étudierons aussi.</p>
 </div>
 </div>
 </div>
@@ -573,7 +573,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Toutes les mathématiques présentées viennent du livre <em>REAL-TIME DIGITAL SIGNAL PROCESSING, from Matlab to C with the TMSCX DSK</em> de Thad B.Welch, Cameron H.GWright et Michael G.Morrow.
+<p>Toutes les mathématiques présentées viennent du livre <em>REAL-TIME DIGITAL SIGNAL PROCESSING, from Matlab to C with the TMSCX DSK</em> de Thad B. Welch, Cameron H. G. Wright et Michael G. Morrow.
 On appelle les filtres FIR pour Finite Impulse Response. Tous les filtres FIR sont des filtres discrets en temps. Exciter un filtre d'ordre $N$ résultera donc en une réponse à $N+1$ coefficients. Ainsi la réponse est bien finie.</p>
 </div>
 </div>
@@ -612,7 +612,7 @@ On appelle les filtres FIR pour Finite Impulse Response. Tous les filtres FIR so
 <li>$x(t)$ represents the input signal</li>
 <li>$y(t)$ the output signal</li>
 <li>$h(t)$ is the impulse response of the system</li>
-<li>Any Fourrier transform will be $\mathbf{F}\{\}$ and for any function, $\mathbf F \{f(t)\} = F(e^{j\omega})$</li>
+<li>Any Fourier transform will be $\mathbf{F}\{\}$ and for any function, $\mathbf F \{f(t)\} = F(e^{j\omega})$</li>
 <li>writing $x[n]$ or $y[n]$ represents a signal sample and we have $x[n] \leftrightarrow X(e^{j\omega})$</li>
 </ul>
 </div>
@@ -640,12 +640,12 @@ On appelle les filtres FIR pour Finite Impulse Response. Tous les filtres FIR so
 $$y(t) = \int_{- \infty}^{+ \infty} h( \tau ) x(t- \tau) d\tau$$</p>
 <p>But as you guess, because of causality, we cannot calculate the output based on an input that hasn't arrived yet. Thus,
 $$y(t)=\int_0^{+ \infty}h( \tau ) x(t- \tau) d\tau$$</p>
-<p>Similary,
+<p>Similarly,
 $$y[n] = \sum_{k=- \infty}^{+ \infty} h[k] x[n-k]=\sum_{k=0}^{+ \infty} h[k] x[n-k]$$</p>
 <p>But we usually use the $B$ vector which contains the $N+1$ $b$ coefficients :</p>
-<p>$$t[n]=\sum _{k=0} ^Nb[k]x[n-k]$$</p>
-<p>Then, to calculate a value for the current outpout, we must perform the dot product of $B . X$ :
-$$y[0] = B.X = \sum _ {k = 0} ^N b[k]x[0]$$</p>
+<p>$$y[n]=\sum _{k=0} ^Nb[k]x[n-k]$$</p>
+<p>Then, to calculate a value for the current output, we must perform the dot product of $B . X$ :
+$$y[0] = B.X = \sum _ {k = 0} ^N b[k]x[-k]$$</p>
 </div>
 </div>
 </div>
@@ -656,18 +656,19 @@ $$y[0] = B.X = \sum _ {k = 0} ^N b[k]x[0]$$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Now, let's get into a specific case of FIR filters, the notch. If we hvae a 8 element vector $X$, a 4 element vector $B$, we have $8+4-1=11$ element returned. More generally, $$L = len(X) + len(B) - 1$$</p>
-<p>In addition, a 4 coeffcients $B$ vector means an order $N=3$. This order corresponds to mowing average filters (low-pass for exemple).
-Also, the $h[n]$ coeffs must sum to 1, let's demonstrate that :</p>
+<p>Now, let's get into a specific case of FIR filters, the notch. If we have an 8-element vector $X$, a 4-element vector $B$, we have $8+4-1=11$ elements returned. More generally, $$L = len(X) + len(B) - 1$$</p>
+<p>In addition, a 4-coefficient $B$ vector means an order $N=3$. This order corresponds to moving average filters (low-pass for example).
+Also, the $h[n]$ coeffs must sum to 1 to get a unity gain at DC ($\omega = 0$), let's demonstrate that :</p>
 <p>We calculate the $Z$-transform for a causal system described as $h[n]$ :
 $$H(z) = \sum_{n=0}^{+\infty} h[n]z^{-n} \Leftrightarrow H(e^{j\omega}) = \sum_{n=0}^{+ \infty} h[n](e^{j \omega})^{-n}$$
-Then, to calculate the D.C response of an $N^{th}$ order FIR filter, we set $\omega = 0$ and set the upper limit of summation equals to $N$ :
+Then, to calculate the D.C response of an $N^{th}$ order FIR filter, we set $\omega = 0$ and set the upper limit of summation equal to $N$ :
 $$
 \begin{align*}
 H(e^{j \omega})\lvert_{\omega = 0} &amp;= H(1)\\
     &amp;= \sum_{n=0}^N h[n](1)^{-n}\\
     &amp;= \sum_{n=0}^N h[n]
-\end{align*}</p>
+\end{align*}
+$$</p>
 </div>
 </div>
 </div>
@@ -678,7 +679,7 @@ H(e^{j \omega})\lvert_{\omega = 0} &amp;= H(1)\\
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Here is why $\sum_{n=0}^N h[n] = 1$.</p>
+<p>Here is why a unity DC gain, $H(1) = 1$, requires $\sum_{n=0}^N h[n] = 1$.</p>
 </div>
 </div>
 </div>

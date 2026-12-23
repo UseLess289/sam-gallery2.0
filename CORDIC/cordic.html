@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>cordic</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
-  @import url('../dark-theme.css');
+  @import url('../dark-theme.css?v=c680adfa');
 </style>
 
 
@@ -237,7 +237,7 @@
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <a class="back-nav" href="../index.html">← retour à la galerie</a>
-<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4dacf710">
+<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" hidden id="cell-id=4dacf710">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -270,7 +270,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Les premières machines et calcultaeurs ne pouvaient executer qu'uniquement des additions et soustractions. Le problème est que ces opérations ne suffisent pas à la plupart des scientifiques. Ainsi l'algorithme CORDIC a été crée. Il permet le calcul de fonctions trigonométriques en utilisant uniquement des additions et soustractions. Cela relève d'une prouesse. On se propose donc de découvrir et d'implémenter ce bel algorithme.</p>
+<p>Les premières machines et calculateurs ne pouvaient exécuter que des additions et soustractions. Le problème est que ces opérations ne suffisent pas à la plupart des scientifiques. Ainsi l'algorithme CORDIC a été créé. Il permet le calcul de fonctions trigonométriques en utilisant uniquement des additions et soustractions. Cela relève d'une prouesse. On se propose donc de découvrir et d'implémenter ce bel algorithme.</p>
 </div>
 </div>
 </div>
@@ -292,33 +292,19 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Avant tout, il faut comprendre les bases sur les différentes fonctions sinus, cosinus et tangeante. Ceci n'est pas un cours de maths de 3ème.</p>
-<p>On peut facilement visualiser à quoi respondent ces fonctions en utilisant le cercle trigonométrique :</p>
+<p>Avant tout, il faut comprendre les bases sur les différentes fonctions sinus, cosinus et tangente. Ceci n'est pas un cours de maths de 3ème.</p>
+<p>On peut facilement visualiser à quoi correspondent ces fonctions en utilisant le cercle trigonométrique :</p>
 </div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3166b6d0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">Image</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">"https://lecluseo.scenari-community.org/2DE/Trigonometrie/res/cercletrigo.png"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<img alt="No description has been provided for this image" src="https://lecluseo.scenari-community.org/2DE/Trigonometrie/res/cercletrigo.png"/>
+<img alt="Quart de cercle trigonométrique : le cosinus de l'angle β se lit sur l'axe des abscisses, son sinus sur l'axe des ordonnées" class="on-white" src="CORDIC.png" width="512" height="399"/>
 </div>
 </div>
 </div>
@@ -330,7 +316,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>** à noter ** : on définit la tangeante par : $ \tan(x)= \frac {\sin x}{\cos x}$. On remarquera que le domaine de définition de $\tan$ est limité par sa définition sur $]-k \frac \pi 2, k \frac \pi 2[, k \in \mathbb Z$</p>
+<p><strong>À noter</strong> : on définit la tangente par : $ \tan(x)= \frac {\sin x}{\cos x}$. On remarquera que $\tan$ n'est définie que pour $x \neq \frac \pi 2 + k \pi, k \in \mathbb Z$</p>
 </div>
 </div>
 </div>
@@ -341,7 +327,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Comme écrit sur ce dessin, on lit la valeur du cosinus d'une valeur sur l'axe des abscisses et le sinus sur l'oronnée.</p>
+<p>Comme écrit sur ce dessin, on lit la valeur du cosinus d'une valeur sur l'axe des abscisses et le sinus sur l'ordonnée.</p>
 </div>
 </div>
 </div>
@@ -363,7 +349,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>De là, nous pouvons facilement donner plusieurs formules qui découlent des propriétées de symétrie des fonctions cosinus et sinus :</p>
+<p>De là, nous pouvons facilement donner plusieurs formules qui découlent des propriétés de symétrie des fonctions cosinus et sinus :</p>
 </div>
 </div>
 </div>
@@ -386,7 +372,7 @@
 <li>$\cos( \pi + x)= - \cos(x)$</li>
 <li>$ \sin (\frac \pi 2 - x)= \cos(x)$</li>
 <li>$ \cos ( \frac \pi 2 -x)= \sin(x)$</li>
-<li>$ \sin( \frac \pi 2 + x)= -\cos(x)$</li>
+<li>$ \sin( \frac \pi 2 + x)= \cos(x)$</li>
 <li>$ \cos (\frac \pi 2 + x)=- \sin(x)$</li>
 </ul>
 </div>
@@ -399,7 +385,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Bien que cela ne soit pas très digeste, ce premier formulaire nous est très important. En effet, la méthode CORDIC que nous allons décrire après ne peut effectivement que calculer des angles $ \theta $ se troucant entre $ 0 $ et $ \frac \pi 2$. Grace aux formulaire, nous allons donc pourvoir, peut importe la valeur de l'angle, nous rammener à unn cas calculable.</p>
+<p>Bien que cela ne soit pas très digeste, ce premier formulaire nous est très important. En effet, la méthode CORDIC que nous allons décrire après ne peut effectivement que calculer des angles $ \theta $ se trouvant entre $ 0 $ et $ \frac \pi 2$. Grâce au formulaire, nous allons donc pouvoir, peu importe la valeur de l'angle, nous ramener à un cas calculable.</p>
 </div>
 </div>
 </div>
@@ -410,7 +396,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A noter : on utilisera uniquement les radians comme unité pour les angles et non les degrés. ($180°= \pi$)</p>
+<p>À noter : on utilisera uniquement les radians comme unité pour les angles et non les degrés. ($180°= \pi$)</p>
 </div>
 </div>
 </div>
@@ -432,7 +418,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>L'algorithme CORDIC a initialement été proposé par Jack E.Volder en 1956, inspiré par une formule durant ses recherches. Le but était de pouvoir calculer des valeurs de fonctions trigonométriques (et plus tard hyperboliques mais aussi des multiplications et divisions) de façon beaucoup plus rapide et précise que ce qui se faisait alors. Plus tard, des versions améliorées de l'algorithme ont été proposées, permettant notemment de calculer les valeurs prises par les fonction exponentielles, logarithmique et bien plus.</p>
+<p>L'algorithme CORDIC a initialement été proposé par Jack E. Volder en 1956, inspiré par une formule durant ses recherches. Le but était de pouvoir calculer des valeurs de fonctions trigonométriques (et plus tard hyperboliques mais aussi des multiplications et divisions) de façon beaucoup plus rapide et précise que ce qui se faisait alors. Plus tard, des versions améliorées de l'algorithme ont été proposées, permettant notamment de calculer les valeurs prises par les fonctions exponentielles, logarithmiques et bien plus.</p>
 </div>
 </div>
 </div>
@@ -454,7 +440,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Le but est de commencer avec un vecteur $ V_0 = \begin{pmatrix}0 \\ 1 \end{pmatrix}$. Ensuite, on lui applique une rotation de $ \frac \pi 4$ dans le sens trigonométrique. Dans l'itération suivante, on applique une rotation d'angle inférieur au précédent, dans le "bon" sens, puis ainsi de suite.</p>
+<p>Le but est de commencer avec un vecteur $ V_0 = \begin{pmatrix}1 \\ 0 \end{pmatrix}$. Ensuite, on lui applique une rotation de $ \frac \pi 4$ dans le sens trigonométrique. Dans l'itération suivante, on applique une rotation d'angle inférieur au précédent, dans le "bon" sens, puis ainsi de suite.</p>
 </div>
 </div>
 </div>
@@ -496,8 +482,8 @@ $\forall i \in \mathbb N,$</p>
 <p>$V_{i+1} = \begin{pmatrix} \cos \gamma _i &amp; -\sigma _i \sin \gamma _i \\ \sigma _i \sin \gamma _i &amp; \cos \gamma _ i \end{pmatrix} V_i$</p>
 <p>où $ \sigma _i$ prend la valeur $1$ ou $-1$ selon s'il faut appliquer la rotation dans le sens trigonométrique ou horaire.</p>
 <p>On factorise ensuite l'expression par $ \cos \gamma _i$ :</p>
-<p>$V_{i+1} = \cos \gamma _i \begin{pmatrix} 1 &amp; -\sigma _i \tan \gamma _i \\ \sigma _i \sin \gamma _i &amp; \cos \gamma _i \end{pmatrix} V_i$</p>
-<p>Or, le principe de l'algorithme repose sur le fait de ne choisir de angles $\gamma _i$ tels que $ \tan \gamma _i = 2^{-i}$. Cela donne alors :</p>
+<p>$V_{i+1} = \cos \gamma _i \begin{pmatrix} 1 &amp; -\sigma _i \tan \gamma _i \\ \sigma _i \tan \gamma _i &amp; 1 \end{pmatrix} V_i$</p>
+<p>Or, le principe de l'algorithme repose sur le fait de ne choisir que des angles $\gamma _i$ tels que $ \tan \gamma _i = 2^{-i}$. Cela donne alors :</p>
 <p>$V_{i+1} = \cos( \arctan (2^{-i})) \begin{pmatrix} 1 &amp; - \sigma _i 2^{-i} \\ \sigma _i 2^{-i} &amp; 1 \end{pmatrix}\begin{pmatrix} x_i \\ y_i \end{pmatrix}$</p>
 <p>On notera $\forall i, K_i = \cos (\arctan 2^{-i})$ de sorte que l'on exprimera la valeur du produit de ces constantes après n itérations :</p>
 <p>$ K(n) = \Pi _ {i=0} ^{n-1} \frac 1 {\sqrt{1 + 2^{-2i}}}$</p>
@@ -511,7 +497,7 @@ $\forall i \in \mathbb N,$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Ainsi, après assez d'itérations, la vecteur $V$ tendra vers l'angle initialement voulu</p>
+<p>Ainsi, après assez d'itérations, le vecteur $V$ tendra vers l'angle initialement voulu</p>
 </div>
 </div>
 </div>
@@ -523,7 +509,7 @@ $\forall i \in \mathbb N,$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Il reste enfin à déterminer la valeur de $ \sigma _i, \forall i$.</p>
-<p>Pour cela, on note $ \beta $ l'angle voulu et $ \beta _i $ l'angle atetint à la i-ème itération. Il suffit alors de prendre le signe de la différence $ \beta _i - \beta $.</p>
+<p>Pour cela, on note $ \beta $ l'angle voulu et $ \beta _i $ l'angle atteint à la i-ème itération. Il suffit alors de prendre le signe de la différence $ \beta - \beta _i $.</p>
 <h5 id="R%C3%A9sultat">Résultat<a class="anchor-link" href="#R%C3%A9sultat">¶</a></h5><p>Après assez d'itérations, on aura donc $ x = \cos \beta $ et $ y = \sin \beta$</p>
 </div>
 </div>
@@ -548,9 +534,9 @@ $\forall i \in \mathbb N,$</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Nous pouvons facilement optimiser un peu l'algorithme en suivant quelques méthodes :</p>
 <ul>
-<li>On peut aisément faire l'approximation $ \arctan 2^{-i}= 2^{-i}$</li>
+<li>On peut aisément faire l'approximation $ \arctan 2^{-i} \approx 2^{-i}$ pour $i$ assez grand</li>
 <li>On peut stocker les valeurs des $2^{-i}$ dans un tableau de mémoïsation</li>
-<li>On peut aussi limiter le nombre d'itérations si l'on renseigne un précision voulue</li>
+<li>On peut aussi limiter le nombre d'itérations si l'on renseigne une précision voulue</li>
 </ul>
 </div>
 </div>
@@ -657,7 +643,7 @@ $\forall i \in \mathbb N,$</p>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"  x       sin(x)     diff. sine     cos(x)    diff. cosine "</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">90</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">15</span><span class="p">):</span>
-        <span class="n">cos_x</span><span class="p">,</span> <span class="n">sin_x</span> <span class="o">=</span> <span class="n">CORDIC_hardware_style</span><span class="p">(</span><span class="n">radians</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">cos_x</span><span class="p">,</span> <span class="n">sin_x</span> <span class="o">=</span> <span class="n">CORDIC</span><span class="p">(</span><span class="n">radians</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+05.1f</span><span class="si">}</span><span class="s2">°  </span><span class="si">{</span><span class="n">sin_x</span><span class="si">:</span><span class="s2">+.8f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">sin_x</span><span class="o">-</span><span class="n">sin</span><span class="p">(</span><span class="n">radians</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="si">:</span><span class="s2">+.8f</span><span class="si">}</span><span class="s2">) </span><span class="si">{</span><span class="n">cos_x</span><span class="si">:</span><span class="s2">+.8f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">cos_x</span><span class="o">-</span><span class="n">cos</span><span class="p">(</span><span class="n">radians</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="si">:</span><span class="s2">+.8f</span><span class="si">}</span><span class="s2">)"</span>
         <span class="p">)</span>
@@ -699,7 +685,7 @@ $\forall i \in \mathbb N,$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Peut etre vous avez vous remarqué que dans ce programme, on effectue des multiplications alros que nous avions promit de n'utiliser que des additions et osustractions. En fait, une division par des puissances de deux revient a décaler les bits du chiffre divisé n fois (n la puissance). Donc l'algorithme n'utilise bien que des opérations "triviales" !</p>
+<p>Peut-être avez-vous remarqué que dans ce programme, on effectue des multiplications alors que nous avions promis de n'utiliser que des additions et soustractions. En fait, une division par des puissances de deux revient à décaler les bits du chiffre divisé n fois (n la puissance). Donc l'algorithme n'utilise bien que des opérations "triviales" !</p>
 </div>
 </div>
 </div>
@@ -722,8 +708,8 @@ $\forall i \in \mathbb N,$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Comme vous l'aurez remarqué au résultat du programme précédent, notre fonction marche très bien !
-En seulement 30 itérations, on calcule les sinus et cosinus avec une très grande précision, en n'utilisant uniquement des opératiosn simples pour les circuits intégrés.</p>
-<p>De plus, cet algorithme peut très facilement être étendu à d'autres fonctions comme le sinus hyperbolique, le cosinus hyperbolique, l'exponentielle, le logarithme etc...</p>
+En seulement 30 itérations, on calcule les sinus et cosinus avec une très grande précision, en utilisant uniquement des opérations simples pour les circuits intégrés.</p>
+<p>De plus, cet algorithme peut très facilement être étendu à d'autres fonctions comme le sinus hyperbolique, le cosinus hyperbolique, l'exponentielle, le logarithme etc.</p>
 </div>
 </div>
 </div>

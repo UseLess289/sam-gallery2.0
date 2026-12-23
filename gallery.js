@@ -35,9 +35,30 @@
   });
 
   let visible = items;
+  let activeTag = null;
   let masonry = null;
 
+  // Adresses : #paris (filtre), #paris/1-41 (photo dans ce filtre),
+  // #photo/paris/1-41 (photo dans la galerie complète)
+  const idOf = photo => photo.full.split('/').slice(-2).join('/').replace(/\.webp$/, '');
+  const slugOf = tag => idOf(photos.find(photo => photo.tag === tag)).split('/')[0];
+  const urlFor = photo => location.pathname + location.search
+    + (photo ? (activeTag ? '#' : '#photo/') + idOf(photo) : activeTag ? '#' + slugOf(activeTag) : '');
+
+  function readHash() {
+    const parts = location.hash.slice(1).split('/');
+    const all = parts[0] === 'photo';
+    if (all) parts.shift();
+    const inTag = photos.filter(photo => idOf(photo).split('/')[0] === parts[0]);
+    return {
+      tag: all || !inTag.length ? null : inTag[0].tag,
+      photo: inTag.find(photo => idOf(photo) === parts.join('/')) || null
+    };
+  }
+
   function display(tag) {
+    activeTag = tag;
+    filters.querySelectorAll('.tag-btn').forEach(btn => btn.classList.toggle('active', btn.textContent === tag));
     visible = tag ? items.filter(item => item.photo.tag === tag) : items;
     if (masonry) masonry.destroy();
     const sizer = document.createElement('div');
@@ -56,15 +77,11 @@
     btn.className = 'tag-btn';
     btn.textContent = tag;
     btn.addEventListener('click', () => {
-      const active = !btn.classList.contains('active');
-      filters.querySelectorAll('.tag-btn.active').forEach(b => b.classList.remove('active'));
-      btn.classList.toggle('active', active);
-      display(active ? tag : null);
+      display(activeTag === tag ? null : tag);
+      history.replaceState(null, '', urlFor(null));
     });
     filters.appendChild(btn);
   });
-
-  display(null);
 
   // Visionneuse plein écran (PhotoSwipe)
   gallery.addEventListener('click', event => {
@@ -72,8 +89,32 @@
     // laisse Ctrl/Cmd/Maj + clic ouvrir la photo dans un onglet
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    openViewer(visible.findIndex(item => item.link === link));
+    const index = visible.findIndex(item => item.link === link);
+    history.pushState({ viewer: true }, '', urlFor(visible[index].photo));
+    openViewer(index);
   });
+
+  let viewer = null;
+
+  // Aligne le filtre et la visionneuse sur l'adresse (Retour, Avancer, lien partagé)
+  function followHash() {
+    const { tag, photo } = readHash();
+    if (viewer && (viewer.isDestroying || !photo || tag !== activeTag)) {
+      viewer.closedByHistory = true;
+      viewer.close();
+      return; // la suite est reprise une fois la visionneuse fermée
+    }
+    if (!masonry || tag !== activeTag) display(tag);
+    if (!photo) return;
+    const index = visible.findIndex(item => item.photo === photo);
+    if (viewer) {
+      viewer.goTo(index);
+    } else {
+      visible[index].link.scrollIntoView({ block: 'center' });
+      openViewer(index);
+    }
+  }
+  window.addEventListener('popstate', followHash);
 
   function openViewer(index) {
     const pswp = new PhotoSwipe({
@@ -88,10 +129,11 @@
       index: index,
       bgOpacity: 0.92,
       // marge autour de la photo, pour garder une zone où cliquer pour sortir
-      paddingFn: viewport => {
+      paddingFn: (viewport, data, index) => {
         const x = Math.round(viewport.x * 0.06);
         const y = Math.round(viewport.y * 0.07);
-        return { top: y, bottom: y, left: x, right: x };
+        const exif = visible[index].photo.exif ? (viewport.x <= 600 ? 60 : 52) : 0;
+        return { top: y, bottom: Math.max(y, exif), left: x, right: x };
       },
       // taille réelle du cadre : window.innerHeight est faux pendant que le téléphone tourne
       getViewportSizeFn: (options, viewer) => {
@@ -117,12 +159,40 @@
       arrowNextTitle: 'Photo suivante',
       errorMsg: "L'image n'a pas pu être chargée"
     });
+    viewer = pswp;
     addLandscapeMode(pswp);
+    addExif(pswp);
+    pswp.on('change', () => {
+      if (!pswp.isDestroying) history.replaceState(history.state, '', urlFor(visible[pswp.currIndex].photo));
+    });
+    // fermeture par la croix, Échap ou le fond : on retire l'entrée d'historique,
+    // sauf si la photo vient d'un lien direct (reculer ferait quitter le site)
+    pswp.on('close', () => {
+      if (pswp.closedByHistory) return;
+      if (history.state && history.state.viewer) history.back();
+      else history.replaceState(null, '', urlFor(null));
+    });
+    pswp.on('destroy', () => {
+      viewer = null;
+      if (pswp.closedByHistory) followHash();
+    });
     pswp.init();
 
     const frameObserver = new ResizeObserver(() => pswp.updateSize());
     frameObserver.observe(pswp.element);
     pswp.on('destroy', () => frameObserver.disconnect());
+  }
+
+  // Réglages de prise de vue, toujours visibles sous la photo (voir exif.toml)
+  function addExif(pswp) {
+    pswp.on('uiRegister', () => pswp.ui.registerElement({
+      name: 'exif',
+      appendTo: 'root',
+      onInit: line => {
+        pswp.on('change', () => { line.textContent = visible[pswp.currIndex].photo.exif || ''; });
+        pswp.on('close', () => line.classList.add('is-closing'));
+      }
+    }));
   }
 
   // Mode paysage : sur un téléphone tenu à la verticale, un bouton tourne les
@@ -188,6 +258,8 @@
       }
     }));
   }
+
+  followHash();
 
   // Lecteur Bandcamp : chargé une fois la page affichée
   const loadPlayer = () => document.querySelectorAll('iframe[data-src]').forEach(frame => {

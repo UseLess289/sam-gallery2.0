@@ -2,7 +2,7 @@
 
 <html lang="fr">
 <head><meta charset="utf-8"/>
-    <link rel=stylesheet href=../dark-theme.css>
+    <link rel=stylesheet href=../dark-theme.css?v=c680adfa>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>TIPEE2</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
@@ -7428,7 +7428,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <a class="back-nav" href="../index.html">← retour à la galerie</a>
-<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell" hidden>
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7465,7 +7465,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Ceci est la première partie de mon TIPE. Elle constitue les premiers tests propres après plusieurs mois de programmation jusqu'à obtenir SamWavelet.py une bilbiothèque regroupant toutes les fonctions que j'ai écrites me permettant d'effectuer la transformation en ondelettes de signaux 1D (sons) et 2D (images). La librairie est disponible sur le dépôt github suivant : <a href="https://github.com/UseLess289/SamWavelet">https://github.com/UseLess289/SamWavelet</a></p>
+<p>Ceci est la première partie de mon TIPE. Elle constitue les premiers tests propres après plusieurs mois de programmation jusqu'à obtenir SamWavelet.py une bibliothèque regroupant toutes les fonctions que j'ai écrites me permettant d'effectuer la transformation en ondelettes de signaux 1D (sons) et 2D (images). La librairie est disponible sur le dépôt github suivant : <a href="https://github.com/UseLess289/SamWavelet">https://github.com/UseLess289/SamWavelet</a></p>
 </div>
 </div>
 </div>
@@ -7476,7 +7476,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Tehcniques-de-d%C3%A9bruitage-par-lifting-en-ondelettes-et-seuillage-dur-avec-ou-sans-invariance-par-translation">Tehcniques de débruitage par lifting en ondelettes et seuillage dur avec ou sans invariance par translation<a class="anchor-link" href="#Tehcniques-de-d%C3%A9bruitage-par-lifting-en-ondelettes-et-seuillage-dur-avec-ou-sans-invariance-par-translation">¶</a></h1><p>On utilise une transcription python du script de transformation en ondelettes fourni par Gabriel Peyre en 2009 pour MatLab</p>
+<h1 id="Tehcniques-de-d%C3%A9bruitage-par-lifting-en-ondelettes-et-seuillage-dur-avec-ou-sans-invariance-par-translation">Techniques de débruitage par lifting en ondelettes et seuillage dur avec ou sans invariance par translation<a class="anchor-link" href="#Tehcniques-de-d%C3%A9bruitage-par-lifting-en-ondelettes-et-seuillage-dur-avec-ou-sans-invariance-par-translation">¶</a></h1><p>On utilise une transcription python du script de transformation en ondelettes fourni par Gabriel Peyré en 2009 pour MatLab</p>
 </div>
 </div>
 </div>
@@ -7669,16 +7669,16 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Dans le cadre du TIPE, on va préferer utiliser la transformée invariante de translation.</p>
-<h4 id="Principe-:">Principe :<a class="anchor-link" href="#Principe-:">¶</a></h4><p>Calculer et stocker la transformée en ondelette de notre signal, mais aussi de toutes ses translatées.</p>
+<p>Dans le cadre du TIPE, on va préférer utiliser la transformée invariante de translation.</p>
+<h4 id="Principe-:">Principe :<a class="anchor-link" href="#Principe-:">¶</a></h4><p>Calculer et stocker la transformée en ondelettes de notre signal, mais aussi de toutes ses translatées.</p>
 <h4 id="Avantages-suppos%C3%A9s-:">Avantages supposés :<a class="anchor-link" href="#Avantages-suppos%C3%A9s-:">¶</a></h4><ul>
-<li>réduit les artefacts proches des discontinuitées</li>
+<li>réduit les artefacts proches des discontinuités</li>
 <li>préserve mieux les détails</li>
 <li>plus efficace</li>
-<li>complexité divisée par 2 par rapport à un FFT !</li>
+<li>complexité divisée par 2 par rapport à une FFT !</li>
 </ul>
 <h4 id="D%C3%A9savantage-:">Désavantage :<a class="anchor-link" href="#D%C3%A9savantage-:">¶</a></h4><ul>
-<li>elle est largement plus couteuse en mémoire</li>
+<li>elle est largement plus coûteuse en mémoire</li>
 </ul>
 </div>
 </div>
@@ -7690,7 +7690,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>La méthode utilisée par Gabriel Peyre est particulièrement intéréssante de la part le moyennage des coefficients, la diminution des effets de bords et le traitement des bords eux mêmes. Toutes ces améliorations permettent d'obtenir un résultat vraiment propre et lisse. Mais au centre de cette fonction se trouve la fonction lifting :</p>
+<p>La méthode utilisée par Gabriel Peyré est particulièrement intéressante de par le moyennage des coefficients, la diminution des effets de bords et le traitement des bords eux-mêmes. Toutes ces améliorations permettent d'obtenir un résultat vraiment propre et lisse. Mais au centre de cette fonction se trouve la fonction lifting :</p>
 </div>
 </div>
 </div>
@@ -7954,7 +7954,7 @@ on a divisé la mse par un facteur de 43.74
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Le résultat est plutot acceptale malgré quelques irrégularitées ???</p>
+<p>Le résultat est plutôt acceptable malgré quelques irrégularités ???</p>
 </div>
 </div>
 </div>
@@ -8115,7 +8115,7 @@ on a divisé la mse par un facteur de 3.61
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Malgré quelques irrégularitées dans le résultat, il est assez satisfaisant.</p>
+<p>Malgré quelques irrégularités dans le résultat, il est assez satisfaisant.</p>
 </div>
 </div>
 </div>
@@ -8504,10 +8504,10 @@ Gain en dB par débruitage : 3.21 dB
 <li>Le débruitage avec invariance par translation donne un résultat uniforme</li>
 <li>Les deux débruitages présentent des points gris aléatoirement distribués dans le fond noir et les bords de Jupiter sont nettement dégradés</li>
 <li>On peut supposer que le fort contraste entre objet et fond en est à l'origine</li>
-<li>Les images sont moins bonnes visuellement après débruitage malgré un gain de SNR la réduction de l'erreur quadratique moyenne</li>
+<li>Les images sont moins bonnes visuellement après débruitage malgré un gain de SNR et la réduction de l'erreur quadratique moyenne</li>
 </ul>
 <h4 id="Origines-des-probl%C3%A8mes-:">Origines des problèmes :<a class="anchor-link" href="#Origines-des-probl%C3%A8mes-:">¶</a></h4><p>Les problèmes rencontrés avec l'image de Jupiter sont liés à la nature même de l'image. 
-L'image de Jupiter a un contraste extrême, des bords nets et des détails particulièrements fins ainsi qu'un fond absolument noir ce qui a pour conséquence de révéler la moinde imperfection.</p>
+L'image de Jupiter a un contraste extrême, des bords nets et des détails particulièrement fins ainsi qu'un fond absolument noir ce qui a pour conséquence de révéler la moindre imperfection.</p>
 <p>Un traitement standard comme utilisé n'est donc pas adapté à ce type d'image</p>
 </div>
 </div>
@@ -8519,7 +8519,7 @@ L'image de Jupiter a un contraste extrême, des bords nets et des détails parti
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Un-seconde-exemple-plus-adapt%C3%A9">Un seconde exemple plus adapté<a class="anchor-link" href="#Un-seconde-exemple-plus-adapt%C3%A9">¶</a></h3>
+<h3 id="Un-seconde-exemple-plus-adapt%C3%A9">Un second exemple plus adapté<a class="anchor-link" href="#Un-seconde-exemple-plus-adapt%C3%A9">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8900,8 +8900,8 @@ SNR de l'image bruitée : 28.12 dB
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Conclusion-g%C3%A9n%C3%A9rale">Conclusion générale<a class="anchor-link" href="#Conclusion-g%C3%A9n%C3%A9rale">¶</a></h3><p>On remarque que bien que les résultats puissent être satisfaisants, il est nécéssaire d'adapter la fonction à la nature de l'image.</p>
-<p>En effet, les logiciels de traitement d'image conventionels utilisent des algorithmes adaptatifs pour traiter le bruit.
+<h3 id="Conclusion-g%C3%A9n%C3%A9rale">Conclusion générale<a class="anchor-link" href="#Conclusion-g%C3%A9n%C3%A9rale">¶</a></h3><p>On remarque que bien que les résultats puissent être satisfaisants, il est nécessaire d'adapter la fonction à la nature de l'image.</p>
+<p>En effet, les logiciels de traitement d'image conventionnels utilisent des algorithmes adaptatifs pour traiter le bruit.
 L'outil Adobe Sensei analyse le contenu des images pour identifier les zones de détail. Topaz DeNoise AI utilise des réseaux de neurones entrainés sur des paires d'images bruitées/propres pour aider à séparer le bruit du détail.</p>
 </div>
 </div>
@@ -8913,7 +8913,7 @@ L'outil Adobe Sensei analyse le contenu des images pour identifier les zones de 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Cependant, nous avons développé une méthode basique qui se révèle fonctionnelle dans certains cas adaptés. Seulement il faut remarquer qu'ici, le débruitage passe par un seuillage dur des coefficients. Pour cela voir, voir mon MCOT. Donc la valeur du seuil est cruciale. Sauf que dans tous les exemples qui précèdent, on crée un signal x, un bruit et on définit y=x+bruit. On choisit ensuite le seuil à partir de la variable bruit et non y. Alors que dans un cas d'usage du programme, on ne dispose que de l'image y (bruitée donc) et pas des caractéristiques du bruit. La prochaine étape consiste de donc à visiter plusieurs méthode pour estimer la valeur de seuil la plus performante.</p>
+<p>Cependant, nous avons développé une méthode basique qui se révèle fonctionnelle dans certains cas adaptés. Seulement il faut remarquer qu'ici, le débruitage passe par un seuillage dur des coefficients. Pour cela, voir mon MCOT. Donc la valeur du seuil est cruciale. Sauf que dans tous les exemples qui précèdent, on crée un signal x, un bruit et on définit y=x+bruit. On choisit ensuite le seuil à partir de la variable bruit et non y. Alors que dans un cas d'usage du programme, on ne dispose que de l'image y (bruitée donc) et pas des caractéristiques du bruit. La prochaine étape consiste donc à visiter plusieurs méthodes pour estimer la valeur de seuil la plus performante.</p>
 </div>
 </div>
 </div>

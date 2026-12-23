@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>ephemeride</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
-  @import url('../dark-theme.css');
+  @import url('../dark-theme.css?v=c680adfa');
 </style>
 
 
@@ -236,7 +236,7 @@
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <a class="back-nav" href="../index.html">← retour à la galerie</a>
-<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" hidden>
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -264,7 +264,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Calcul-des-%C3%A9ph%C3%A9m%C3%A9rides-par-interpolation-des-polynomes-de-Tchebychev">Calcul des éphémérides par interpolation des polynomes de Tchebychev<a class="anchor-link" href="#Calcul-des-%C3%A9ph%C3%A9m%C3%A9rides-par-interpolation-des-polynomes-de-Tchebychev">¶</a></h1>
+<h1 id="Calcul-des-%C3%A9ph%C3%A9m%C3%A9rides-par-interpolation-des-polynomes-de-Tchebychev">Calcul des éphémérides par interpolation des polynômes de Tchebychev<a class="anchor-link" href="#Calcul-des-%C3%A9ph%C3%A9m%C3%A9rides-par-interpolation-des-polynomes-de-Tchebychev">¶</a></h1>
 </div>
 </div>
 </div>
@@ -275,7 +275,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Le calcul des éphémérides est depuis longtemps assuré par des méthodes puissantes et dont l'erreur est assez faible. Un premier pas dans ce large domaine est d'essayer d'interpoler la trajectoire de certains astres grâce aux polynômes de Tchebychev de première espèce. Cette famille de polynômes est notamment découverte par tous les élèves de classe préparatoire scientifiques. On s'intérésse donc à une application concrète de ce que l'on découvre en classe.</p>
+<p>Le calcul des éphémérides est depuis longtemps assuré par des méthodes puissantes et dont l'erreur est assez faible. Un premier pas dans ce large domaine est d'essayer d'interpoler la trajectoire de certains astres grâce aux polynômes de Tchebychev de première espèce. Cette famille de polynômes est notamment découverte par tous les élèves de classe préparatoire scientifique. On s'intéresse donc à une application concrète de ce que l'on découvre en classe.</p>
 </div>
 </div>
 </div>
@@ -313,9 +313,9 @@ $$T_n(x)= \cos (n \arccos(x))$$
 On montre par la suite les propriétés suivantes :</p>
 <ul>
 <li>i : Les polynômes de Tchebychev sont uniques</li>
-<li>ii : Ils vérifient la relation de récurrence : $\forall n \ge 2, \forall X \in [-1,1], T_{n+2}(X)=2X T_{n+1}-T_n (X)$</li>
-<li>iii : $\forall n \ge 2, deg(T_n)=n$ et il est de coefficient dominant $2^{n-1}$</li>
-<li>iv : On définit $\forall k \ \{0,... n-1 \}, \theta_k= \frac {(2k+1)\pi} {2n}$ de sorte que $( \cos(\theta_k))_k$ forme la famille des n racines distinctes du polynome $T_n$</li>
+<li>ii : Ils vérifient la relation de récurrence : $\forall n \ge 0, \forall X \in [-1,1], T_{n+2}(X)=2X T_{n+1}-T_n (X)$</li>
+<li>iii : $\forall n \ge 0, deg(T_n)=n$ et, pour $n \ge 1$, il est de coefficient dominant $2^{n-1}$</li>
+<li>iv : On définit $\forall k \in \{0,... n-1 \}, \theta_k= \frac {(2k+1)\pi} {2n}$ de sorte que $( \cos(\theta_k))_k$ forme la famille des n racines distinctes du polynôme $T_n$</li>
 </ul>
 </div>
 </div>
@@ -327,7 +327,7 @@ On montre par la suite les propriétés suivantes :</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>De plus, l'intetêt vis à vis de ces polynômes vient du faite qu'ils forment une famille orthogonale de $ \mathbb R [X]$ pour le produit scalaire suivant :
+<p>De plus, l'intérêt vis-à-vis de ces polynômes vient du fait qu'ils forment une famille orthogonale de $ \mathbb R [X]$ pour le produit scalaire suivant :
 $$\forall P,Q \in \mathbb R [X], \langle P,Q \rangle = \int_{-1}^1 \frac {P(t) Q(t)}{\sqrt{1-t^2}} dt $$</p>
 </div>
 </div>
@@ -339,7 +339,7 @@ $$\forall P,Q \in \mathbb R [X], \langle P,Q \rangle = \int_{-1}^1 \frac {P(t) Q
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>En pratique, disposer d'une famille orthogonal est la clée pour exprimer un vecteur. S'il on dispose d'un vecteur (ici un polynome), on peut l'exprimer comme une combinaison linéaire des vecteurs de la base orthogonale (ici les $T_n$).</p>
+<p>En pratique, disposer d'une famille orthogonale est la clé pour exprimer un vecteur. Si l'on dispose d'un vecteur (ici un polynôme), on peut l'exprimer comme une combinaison linéaire des vecteurs de la base orthogonale (ici les $T_n$).</p>
 </div>
 </div>
 </div>
@@ -350,8 +350,8 @@ $$\forall P,Q \in \mathbb R [X], \langle P,Q \rangle = \int_{-1}^1 \frac {P(t) Q
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="D%C3%A9finition-de-l'interpolation">Définition de l'interpolation<a class="anchor-link" href="#D%C3%A9finition-de-l'interpolation">¶</a></h3><p>Grossièrement, interpoler c'est trouver la trajectoire la plus cohérente en disposant d'une certains nombre de points.
-Pour mieux comprendre, intéréssons nous à une interpolation simple par les polynômes de Lagrange</p>
+<h3 id="D%C3%A9finition-de-l'interpolation">Définition de l'interpolation<a class="anchor-link" href="#D%C3%A9finition-de-l'interpolation">¶</a></h3><p>Grossièrement, interpoler c'est trouver la trajectoire la plus cohérente en disposant d'un certain nombre de points.
+Pour mieux comprendre, intéressons-nous à une interpolation simple par les polynômes de Lagrange</p>
 </div>
 </div>
 </div>
@@ -487,7 +487,7 @@ Pour mieux comprendre, intéréssons nous à une interpolation simple par les po
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Les éphémérides sont des tables qui regroupent les positions d'astres pour des dates données. La revue la plus connue regroupant ces tables est la Connaissance des Temps.
-La Connaissance des Temps est une publication annuelle. Elle s'occupre de répertorier les éphémérides et autres données dans des tables succintes et pratiques pour la Terre, le Soleil, la Lune, et les autres planètes du système solaire. Trouvez ci-dessous un extrait des tables :</p>
+La Connaissance des Temps est une publication annuelle. Elle s'occupe de répertorier les éphémérides et autres données dans des tables succinctes et pratiques pour la Terre, le Soleil, la Lune, et les autres planètes du système solaire. Trouvez ci-dessous un extrait des tables :</p>
 </div>
 </div>
 </div>
@@ -550,7 +550,7 @@ La Connaissance des Temps est une publication annuelle. Elle s'occupre de réper
 <ul>
 <li>$a_k$ désigne le k-ième coefficient de l'interpolation</li>
 <li>$T_k$ désigne le k-ième polynôme de Tchebychev</li>
-<li>$x$ est un paramètre que l'on calcul par $x=\frac {2(t-t_0)}{DT}-1$</li>
+<li>$x$ est un paramètre que l'on calcule par $x=\frac {2(t-t_0)}{DT}-1$</li>
 </ul>
 </div>
 </div>
@@ -679,7 +679,7 @@ La Connaissance des Temps est une publication annuelle. Elle s'occupre de réper
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>On se passe ici des calculs fastidieux des coefficients $a_k$, puique des bibliothques intégrées nous permettent de la calculer facilement.</p>
+<p>On se passe ici des calculs fastidieux des coefficients $a_k$, puisque des bibliothèques intégrées nous permettent de les calculer facilement.</p>
 </div>
 </div>
 </div>
@@ -705,8 +705,8 @@ La Connaissance des Temps est une publication annuelle. Elle s'occupre de réper
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Mais qu'est ce que l'ascension droite et la déclinaison ? <br/>
-C'est un système d'axes adpaté au mouvement de rotation de la Terre (ce qui entraine celui des étoiles dans notre ciel).<br/>
+<p>Mais qu'est-ce que l'ascension droite et la déclinaison ? <br/>
+C'est un système d'axes adapté au mouvement de rotation de la Terre (ce qui entraine celui des étoiles dans notre ciel).<br/>
 Pour mieux comprendre, voir l'image suivante :</p>
 </div>
 </div>
@@ -807,7 +807,7 @@ Pour mieux comprendre, voir l'image suivante :</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>On a donc réussit à déterminer une trajectoire cohérente pour la Lune grâce aux polynômes de Tchebychev : à n'importe quelle date de l'intervalle, nous pouvons avoir une idée très précise de la position de la Lune. Cependant, il faut garder en tête qu'il y a une part d'erreur liée à l'interpolation.</p>
+<p>On a donc réussi à déterminer une trajectoire cohérente pour la Lune grâce aux polynômes de Tchebychev : à n'importe quelle date de l'intervalle, nous pouvons avoir une idée très précise de la position de la Lune. Cependant, il faut garder en tête qu'il y a une part d'erreur liée à l'interpolation.</p>
 </div>
 </div>
 </div>

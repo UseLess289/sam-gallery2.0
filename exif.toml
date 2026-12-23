@@ -1,0 +1,1144 @@
+# Réglages affichés sous les photos. Un bloc par photo, à compléter à la main :
+# un champ vide n'est pas affiché, « note » est un texte libre
+# (ex. note = "120 × 60 s, monture suivie").
+# Relancer ensuite : python3 photos.py
+
+["1-19.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = "EF100mm f/2.8 Macro"
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["1-26.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "32 mm"
+ouverture = "f/4.5"
+pose = "1/25 s"
+iso = "800"
+date = "07/06/2022"
+note = ""
+
+["1-41.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = ""
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["1-5.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = "EF100mm f/2.8 Macro"
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["1-99.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/1-100.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = ""
+focale = "400 mm"
+ouverture = "f/8"
+pose = "1/100 s"
+iso = "400"
+date = "12/06/2021"
+note = ""
+
+["Astrophotographie/1-15.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/1-18.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/1-39.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/M27 01 Sam.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/M31 01.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/M51 01 sam.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/M57 01 Sam.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/NGC 01 6888 sam.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/NGC 7000 07 Sam.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/m45finale.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Astrophotographie/résultat1M42.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Berlin/1-32.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = ""
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Berlin/1-35.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = ""
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Berlin/1-37.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Berlin/1-38.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Berlin/1-40.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "24 mm"
+ouverture = "f/9"
+pose = "1/125 s"
+iso = "400"
+date = "09/05/2023"
+note = ""
+
+["Berlin/1-49.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Berlin/1-50.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Berlin/1-52.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "300 mm"
+ouverture = "f/8"
+pose = "1/80 s"
+iso = "100"
+date = "05/11/2023"
+note = ""
+
+["Berlin/1-56.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "300 mm"
+ouverture = "f/8"
+pose = "1/80 s"
+iso = "100"
+date = "05/11/2023"
+note = ""
+
+["Berlin/1-57.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "300 mm"
+ouverture = "f/8"
+pose = "1/80 s"
+iso = "100"
+date = "05/11/2023"
+note = ""
+
+["Berlin/1-58.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "300 mm"
+ouverture = "f/8"
+pose = "1/80 s"
+iso = "100"
+date = "05/11/2023"
+note = ""
+
+["Berlin/1-59.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "300 mm"
+ouverture = "f/8"
+pose = "1/80 s"
+iso = "100"
+date = "05/11/2023"
+note = ""
+
+["Berlin/1-60.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "300 mm"
+ouverture = "f/8"
+pose = "1/80 s"
+iso = "100"
+date = "05/11/2023"
+note = ""
+
+["Blois/1-16.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "32 mm"
+ouverture = "f/8"
+pose = "1/320 s"
+iso = "800"
+date = "07/02/2023"
+note = ""
+
+["Blois/1-20.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "24 mm"
+ouverture = "f/5"
+pose = "1/100 s"
+iso = "400"
+date = "10/04/2022"
+note = ""
+
+["Blois/1-24.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "52 mm"
+ouverture = "f/22"
+pose = "3.2 s"
+iso = "1600"
+date = "23/06/2022"
+note = ""
+
+["Blois/1-28.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "62 mm"
+ouverture = "f/6.3"
+pose = "1/160 s"
+iso = "200"
+date = "31/01/2023"
+note = ""
+
+["Blois/1-3.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "52 mm"
+ouverture = "f/4.5"
+pose = "1/60 s"
+iso = "200"
+date = "07/02/2023"
+note = ""
+
+["Blois/1-4.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/1-43.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "58 mm"
+ouverture = "f/10"
+pose = "1/200 s"
+iso = "200"
+date = "23/03/2023"
+note = ""
+
+["Blois/IMG_0017_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/MG_4801.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/MG_4810.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/MG_5106.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/MG_5857-5.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/MG_5999-10.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/MG_6188-26_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/MG_6257-42.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/sarah portrait (1 of 5).jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Blois/sarah portrait (8 of 16).jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-1.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-47.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-53.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-54.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "300 mm"
+ouverture = "f/8"
+pose = "1/80 s"
+iso = "100"
+date = "05/11/2023"
+note = ""
+
+["Bordeaux/1-55.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "300 mm"
+ouverture = "f/8"
+pose = "1/80 s"
+iso = "100"
+date = "05/11/2023"
+note = ""
+
+["Bordeaux/1-91.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-92.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-93.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-94.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-95.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-96.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-97.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/1-98.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/IMG_9875.jpg"]
+appareil = "Canon EOS M50m2"
+objectif = "EF-M15-45mm f/3.5-6.3 IS STM"
+focale = "45 mm"
+ouverture = "f/6.3"
+pose = "1/125 s"
+iso = "200"
+date = "20/02/2026"
+note = ""
+
+["Bordeaux/IMG_9915.jpg"]
+appareil = "Canon EOS M50m2"
+objectif = "EF-M15-45mm f/3.5-6.3 IS STM"
+focale = "32 mm"
+ouverture = "f/5"
+pose = "1/60 s"
+iso = "3200"
+date = "21/02/2026"
+note = ""
+
+["Bordeaux/IMG_9924.jpg"]
+appareil = "Canon EOS M50m2"
+objectif = "EF-M15-45mm f/3.5-6.3 IS STM"
+focale = "15 mm"
+ouverture = "f/3.5"
+pose = "1/60 s"
+iso = "3200"
+date = "21/02/2026"
+note = ""
+
+["Bordeaux/MG_8048.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/MG_8137.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/MG_8621,CR2_edited.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Bordeaux/MG_8710,CR2_edited.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/1-01.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/1-44.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/1-86.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/1-87.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/1-88.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/1-89.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/1-90.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/MG_8148.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/MG_8150.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/img (14 sur 24).jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Chamonix/img (16 sur 24).jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Hamburg/1-11.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "24 mm"
+ouverture = "f/4.5"
+pose = "1/30 s"
+iso = "800"
+date = "12/06/2022"
+note = ""
+
+["Hamburg/1-12.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "79 mm"
+ouverture = "f/6.3"
+pose = "1/125 s"
+iso = "400"
+date = "11/06/2022"
+note = ""
+
+["Hamburg/1-14.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "42 mm"
+ouverture = "f/4"
+pose = "1/40 s"
+iso = "400"
+date = "14/06/2022"
+note = ""
+
+["Hamburg/1-36.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Hamburg/1-45.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "35 mm"
+ouverture = "f/6.3"
+pose = "1/160 s"
+iso = "400"
+date = "10/05/2023"
+note = ""
+
+["Hamburg/1-46.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "85 mm"
+ouverture = "f/4.5"
+pose = "1/50 s"
+iso = "800"
+date = "10/05/2023"
+note = ""
+
+["Hamburg/1-48.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "79 mm"
+ouverture = "f/4.5"
+pose = "1/80 s"
+iso = "800"
+date = "11/05/2023"
+note = ""
+
+["Hamburg/1-51.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "300 mm"
+ouverture = "f/8"
+pose = "1/80 s"
+iso = "100"
+date = "05/11/2023"
+note = ""
+
+["Hamburg/1-6.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Hamburg/MG_6870_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Hamburg/MG_7215_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Paris/1-03.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "70-300mm"
+focale = "77 mm"
+ouverture = "f/4"
+pose = "1/160 s"
+iso = "400"
+date = "14/04/2023"
+note = ""
+
+["Paris/1-10.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "28 mm"
+ouverture = "f/11"
+pose = "1/160 s"
+iso = "100"
+date = "14/06/2022"
+note = ""
+
+["Paris/1-13.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "85 mm"
+ouverture = "f/20"
+pose = "1/8 s"
+iso = "100"
+date = "07/06/2022"
+note = ""
+
+["Paris/1-17.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "73 mm"
+ouverture = "f/9"
+pose = "1/200 s"
+iso = "100"
+date = "14/06/2022"
+note = ""
+
+["Paris/1-2.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = "EF100mm f/2.8 Macro"
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Paris/1-27.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "77 mm"
+ouverture = "f/6.3"
+pose = "1/400 s"
+iso = "100"
+date = "07/06/2022"
+note = ""
+
+["Paris/1-7.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "85 mm"
+ouverture = "f/5.6"
+pose = "1/125 s"
+iso = "400"
+date = "07/06/2022"
+note = ""
+
+["Paris/1-8.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = ""
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Paris/1-9.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "42 mm"
+ouverture = "f/4"
+pose = "1/40 s"
+iso = "400"
+date = "14/06/2022"
+note = ""
+
+["Paris/IMG_0008_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Paris/MG_6357-2_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Paris/MG_6395-8_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Paris/MG_6412-12_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Paris/MG_6704.jpg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Pologne/1-21.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "28 mm"
+ouverture = "f/7.1"
+pose = "1/13 s"
+iso = "400"
+date = "22/11/2022"
+note = ""
+
+["Pologne/1-22.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "24 mm"
+ouverture = "f/6.3"
+pose = "1/40 s"
+iso = "100"
+date = "23/11/2022"
+note = ""
+
+["Pologne/1-23.jpg"]
+appareil = "Canon EOS 1100D"
+objectif = "EF24-85mm f/3.5-4.5 USM"
+focale = "24 mm"
+ouverture = "f/4"
+pose = "1/50 s"
+iso = "100"
+date = "23/11/2022"
+note = ""
+
+["Pologne/1-25.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = "EF100mm f/2.8 Macro"
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Pologne/1-29.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = ""
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Pologne/1-30.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = "EF100mm f/2.8 Macro"
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Pologne/1-31.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = ""
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Pologne/1-33.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = "EF100mm f/2.8 Macro"
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Pologne/1-34.jpg"]
+appareil = "Canon EOS 5D Mark III"
+objectif = "EF100mm f/2.8 Macro"
+focale = "100 mm"
+ouverture = "f/8"
+pose = "1/60 s"
+iso = "100"
+date = "20/12/2022"
+note = ""
+
+["Pologne/FOMA-sam-1 (35 of 73)_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""
+
+["Pologne/FOMA-sam-1 (61 of 73)_Original.jpeg"]
+appareil = ""
+objectif = ""
+focale = ""
+ouverture = ""
+pose = ""
+iso = ""
+date = ""
+note = ""

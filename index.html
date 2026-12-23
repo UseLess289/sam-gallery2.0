@@ -10,14 +10,18 @@
     <meta property="og:image" content="img/preview/1-19.jpg">
     <meta property="og:description" content="Galerie photo de Sam — astrophotographie, voyages et projets académiques (SVD, CORDIC, ondelettes, éphémérides).">
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="vendor/photoswipe.css">
+    <link rel="stylesheet" href="style.css?v=c0f0ef23">
+    <link rel="stylesheet" href="vendor/photoswipe.css?v=b0eaaae0">
     <link rel="shortcut icon" type="image/x-icon" href="img/favicon.jpeg">
-    <!-- Masonry (MIT) : grille ; PhotoSwipe (MIT) : visionneuse plein écran, swipe et zoom -->
-    <script defer src="vendor/masonry.pkgd.min.js"></script>
-    <script defer src="vendor/photoswipe.umd.min.js"></script>
-    <script defer src="photos.js"></script>
-    <script defer src="gallery.js"></script>
+    <!-- replie l'île « Projets » dès l'affichage ; sans JavaScript, la liste reste visible -->
+    <script>document.documentElement.classList.add('js');</script>
+    <!-- Motion (MIT) : animation de l'île ; Masonry (MIT) : grille ; PhotoSwipe (MIT) : visionneuse plein écran, swipe et zoom -->
+    <script defer src="vendor/masonry.pkgd.min.js?v=367d6afd"></script>
+    <script defer src="vendor/photoswipe.umd.min.js?v=ba86fd2d"></script>
+    <script defer src="vendor/motion-mini.js?v=da167788"></script>
+    <script defer src="menu.js?v=bf37566f"></script>
+    <script defer src="photos.js?v=d99114d4"></script>
+    <script defer src="gallery.js?v=9692bcd3"></script>
 </head>
 
 
@@ -26,16 +30,22 @@
         <a href="index.html"><h1>sam-gallery</h1></a>
     </div>
 
-    <div id="subtitle">
-        <a href="SVD/svd.html"><h2>Compression d'images par factorisation SVD</h2></a>
-        <a href="IIR-RIR/IIR.html"><h2>FIR filters</h2></a>
-        <a href="CORDIC/cordic.html"><h2>Algorithme de CORDIC</h2></a>
-        <a href="TIPE/TIPEE2.html"><h2>Premières recherches sur le débruitage d'images par transformation en ondelettes</h2></a>
-        <a href="TIPE/pdf.html"><h2>Présentation finale du débruitage par ondelettes</h2></a>
-        <a href="EPHEMERIDES/ephemeride.html"><h2>Calcul des ephémérides par interpolation des polynomes de Tchebychev</h2></a>
-        <a href="FocusBracket/article.html"><h2>FocusBracket</h2></a>
-        <a href="GEMM-MPI/article.html"><h2>Produit de matrices distribué avec MPI</h2></a>
-    </div>
+    <nav id="projects" class="island">
+        <button type="button" class="island__toggle" aria-expanded="false" aria-controls="projects-list">
+            Projets
+            <span class="island__arrow" aria-hidden="true"></span>
+        </button>
+        <div id="projects-list" class="island__list">
+            <a href="SVD/svd.html"><h2>Compression d'images par factorisation SVD</h2></a>
+            <a href="IIR-RIR/IIR.html"><h2>FIR filters</h2></a>
+            <a href="CORDIC/cordic.html"><h2>Algorithme de CORDIC</h2></a>
+            <a href="TIPE/TIPEE2.html"><h2>Premières recherches sur le débruitage d'images par transformation en ondelettes</h2></a>
+            <a href="TIPE/pdf.html"><h2>Présentation finale du débruitage par ondelettes</h2></a>
+            <a href="EPHEMERIDES/ephemeride.html"><h2>Calcul des éphémérides par interpolation des polynômes de Tchebychev</h2></a>
+            <a href="FocusBracket/article.html"><h2>FocusBracket</h2></a>
+            <a href="GEMM-MPI/article.html"><h2>Produit de matrices distribué avec MPI</h2></a>
+        </div>
+    </nav>
     <div class="bandcamp">
         <iframe style="border: 0; width: 100%; height: 42px;" title="Lecteur Bandcamp" data-src="https://bandcamp.com/EmbeddedPlayer/album=4212567170/size=small/bgcol=333333/linkcol=e32c14/transparent=true/" seamless>
             <a href="https://io-records.bandcamp.com/album/sphere-vol-3-2">Sphere Vol. 3 de ıo</a>
